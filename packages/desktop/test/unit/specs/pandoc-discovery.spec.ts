@@ -13,6 +13,7 @@ const skipOnWindows = process.platform === 'win32'
 
 let tmpDir: string
 let binDir: string
+let emptyPathDir: string
 let originalPath: string | undefined
 let originalShell: string | undefined
 let originalHome: string | undefined
@@ -29,6 +30,10 @@ beforeAll(async() => {
   binDir = path.join(tmpDir, 'asdf-shims')
   await fs.ensureDir(binDir)
   await fs.writeFile(path.join(binDir, 'pandoc'), '#!/bin/sh\nexit 0\n', { mode: 0o755 })
+  // A PATH entry with no binaries: unlike `/usr/bin:/bin`, it stays pandoc-free
+  // even on machines (and CI images) that ship a system pandoc.
+  emptyPathDir = path.join(tmpDir, 'empty-path')
+  await fs.ensureDir(emptyPathDir)
 
   originalPath = process.env.PATH
   originalShell = process.env.SHELL
@@ -40,7 +45,7 @@ beforeEach(() => {
   if (skipOnWindows) return
   // No shell, nothing on PATH, no override: each case opts into one difference.
   process.env.SHELL = '/usr/sbin/nologin'
-  process.env.PATH = '/usr/bin:/bin'
+  process.env.PATH = emptyPathDir
   process.env.HOME = tmpDir
   delete process.env.MARKTEXT_PANDOC
   setPlatform('freebsd')
@@ -68,7 +73,7 @@ describe.skipIf(skipOnWindows)('pandoc discovery (#2751)', () => {
     await expect(pandoc.exists()).resolves.toBe(true)
 
     // Out of reach now — only a remembered answer can still say yes.
-    process.env.PATH = '/usr/bin:/bin'
+    process.env.PATH = emptyPathDir
     await expect(pandoc.exists()).resolves.toBe(true)
   })
 
