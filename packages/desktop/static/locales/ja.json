@@ -1103,12 +1103,17 @@
       "copied": "コピーしました",
       "insertSvg": "SVG をドキュメントに挿入",
       "emptyHint": "AI に質問するか、現在のドキュメントの編集を依頼できます。",
-      "emptyHintSub": "プロバイダー未設定の場合は先にモデル設定を開いてください。"
+      "emptyHintSub": "プロバイダー未設定の場合は先にモデル設定を開いてください。",
+      "insertMermaid": "Mermaid をドキュメントに挿入",
+      "insertPlantuml": "PlantUML をドキュメントに挿入"
     },
     "tools": {
       "updateDocument": "ドキュメント更新",
       "replaceText": "テキスト置換",
-      "insertSvg": "SVG 挿入"
+      "insertSvg": "SVG 挿入",
+      "insertMermaid": "Mermaid 挿入",
+      "insertPlantuml": "PlantUML 挿入",
+      "loadSkill": "スキルを読み込む"
     },
     "settings": {
       "title": "モデル設定",
@@ -1140,7 +1145,29 @@
       "testOk": "接続成功({latency}ms)",
       "defaultValue": "デフォルト",
       "saved": "設定を保存しました",
-      "saveFailed": "保存に失敗しました"
+      "saveFailed": "保存に失敗しました",
+      "skills": {
+        "title": "スキル",
+        "refresh": "更新",
+        "openFolder": "フォルダーを開く",
+        "empty": "スキルが見つかりません。<userData>/ai-chat/skills/<name>/SKILL.md を作成して更新してください。"
+      },
+      "mcp": {
+        "title": "MCP サーバー",
+        "add": "サーバーを追加",
+        "empty": "MCP サーバーが設定されていません。",
+        "namePlaceholder": "アンダースコアは使用できません",
+        "transport": "トランスポート",
+        "command": "コマンド",
+        "args": "引数",
+        "cwd": "作業ディレクトリ",
+        "url": "URL",
+        "headers": "ヘッダー",
+        "tools": "ツール",
+        "test": "接続テスト",
+        "testOk": "接続済み",
+        "testFailed": "接続に失敗しました"
+      }
     }
   }
 }

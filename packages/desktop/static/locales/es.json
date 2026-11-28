@@ -1103,12 +1103,17 @@
       "copied": "Copiado",
       "insertSvg": "Insertar SVG en el documento",
       "emptyHint": "Pregunta a la IA o deja que edite el documento actual.",
-      "emptyHintSub": "Si no hay proveedor configurado, abre primero los ajustes del modelo."
+      "emptyHintSub": "Si no hay proveedor configurado, abre primero los ajustes del modelo.",
+      "insertMermaid": "Insertar Mermaid en el documento",
+      "insertPlantuml": "Insertar PlantUML en el documento"
     },
     "tools": {
       "updateDocument": "Actualizar documento",
       "replaceText": "Reemplazar texto",
-      "insertSvg": "Insertar SVG"
+      "insertSvg": "Insertar SVG",
+      "insertMermaid": "Insertar Mermaid",
+      "insertPlantuml": "Insertar PlantUML",
+      "loadSkill": "Cargar habilidad"
     },
     "settings": {
       "title": "Ajustes del modelo",
@@ -1140,7 +1145,29 @@
       "testOk": "Conectado ({latency}ms)",
       "defaultValue": "Predeterminado",
       "saved": "Ajustes guardados",
-      "saveFailed": "Error al guardar"
+      "saveFailed": "Error al guardar",
+      "skills": {
+        "title": "Habilidades",
+        "refresh": "Actualizar",
+        "openFolder": "Abrir carpeta",
+        "empty": "No se encontraron habilidades. Cree <userData>/ai-chat/skills/<name>/SKILL.md y actualice."
+      },
+      "mcp": {
+        "title": "Servidores MCP",
+        "add": "Añadir servidor",
+        "empty": "No hay servidores MCP configurados.",
+        "namePlaceholder": "No se permiten guiones bajos",
+        "transport": "Transporte",
+        "command": "Comando",
+        "args": "Argumentos",
+        "cwd": "Directorio de trabajo",
+        "url": "URL",
+        "headers": "Cabeceras",
+        "tools": "Herramientas",
+        "test": "Probar conexión",
+        "testOk": "Conectado",
+        "testFailed": "Error de conexión"
+      }
     }
   }
 }

@@ -86,10 +86,8 @@ const clipboardAPI = {
   writeText: (text: string) => invoke('mt::clipboard::write-text', text),
   readText: () => invoke('mt::clipboard::read-text'),
   guessFilePath: () => invoke('mt::clipboard::guess-file-path'),
-  writeImage: (
-    png: Uint8Array,
-    options?: ClipboardImageWriteOptions
-  ) => invoke('mt::clipboard::write-image', png, options),
+  writeImage: (png: Uint8Array, options?: ClipboardImageWriteOptions) =>
+    invoke('mt::clipboard::write-image', png, options),
   beginImageCopy: (marker?: string) => invoke('mt::clipboard::begin-image-copy', marker),
   cancelImageCopy: (ticket: number) => invoke('mt::clipboard::cancel-image-copy', ticket),
   readImageSource: (src: string) => invoke('mt::clipboard::read-image-source', src)
@@ -147,7 +145,9 @@ const hasMarkdownExtension = (filename: string): boolean => {
 const isChildOfDirectory = (dir: string, child: string): boolean => {
   if (!dir || !child) return false
   const relative = pathe.relative(dir, child)
-  return !!relative && relative !== '..' && !relative.startsWith('../') && !pathe.isAbsolute(relative)
+  return (
+    !!relative && relative !== '..' && !relative.startsWith('../') && !pathe.isAbsolute(relative)
+  )
 }
 
 const isSamePathSync = (pathA: string, pathB: string, isNormalized: boolean = false): boolean => {
@@ -261,6 +261,13 @@ const aiChatAPI = {
   abortChat: (requestId: string) => invoke('mt::ai::chat-abort', requestId),
   fetchModels: (credentials: AiProviderCredentials) => invoke('mt::ai::fetch-models', credentials),
   testModel: (request: AiModelProbeRequest) => invoke('mt::ai::test-model', request),
+  listSkills: () => invoke('mt::ai::skills-list'),
+  readSkill: (name: string) => invoke('mt::ai::skill-read', name),
+  openSkillsFolder: () => invoke('mt::ai::skills-open-folder'),
+  listMcpTools: () => invoke('mt::ai::mcp-list-tools'),
+  mcpCallTool: (request: { server: string; tool: string; args: Record<string, unknown> }) =>
+    invoke('mt::ai::mcp-call-tool', request),
+  refreshMcpServer: (server: string) => invoke('mt::ai::mcp-refresh', server),
   onChatEvent: (handler: AiChatEventHandler) => {
     const sub = (_e: IpcRendererEvent, requestId: string, event: AiStreamEvent) =>
       handler(requestId, event)

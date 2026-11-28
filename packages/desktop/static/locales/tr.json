@@ -1102,12 +1102,17 @@
       "copied": "Kopyalandı",
       "insertSvg": "SVG'yi belgeye ekle",
       "emptyHint": "AI'ya sorun ya da geçerli belgeyi doğrudan düzenlemesini isteyin.",
-      "emptyHintSub": "Sağlayıcı yapılandırılmamışsa önce model ayarlarını açın."
+      "emptyHintSub": "Sağlayıcı yapılandırılmamışsa önce model ayarlarını açın.",
+      "insertMermaid": "Mermaid'yi belgeye ekle",
+      "insertPlantuml": "PlantUML'yi belgeye ekle"
     },
     "tools": {
       "updateDocument": "Belgeyi güncelle",
       "replaceText": "Metni değiştir",
-      "insertSvg": "SVG ekle"
+      "insertSvg": "SVG ekle",
+      "insertMermaid": "Mermaid ekle",
+      "insertPlantuml": "PlantUML ekle",
+      "loadSkill": "Beceri yükle"
     },
     "settings": {
       "title": "Model ayarları",
@@ -1139,7 +1144,29 @@
       "testOk": "Bağlandı ({latency}ms)",
       "defaultValue": "Varsayılan",
       "saved": "Ayarlar kaydedildi",
-      "saveFailed": "Kaydetme başarısız"
+      "saveFailed": "Kaydetme başarısız",
+      "skills": {
+        "title": "Beceriler",
+        "refresh": "Yenile",
+        "openFolder": "Klasörü aç",
+        "empty": "Beceri bulunamadı. <userData>/ai-chat/skills/<name>/SKILL.md oluşturun ve yenileyin."
+      },
+      "mcp": {
+        "title": "MCP sunucuları",
+        "add": "Sunucu ekle",
+        "empty": "Yapılandırılmış MCP sunucusu yok.",
+        "namePlaceholder": "Alt çizgi kullanılamaz",
+        "transport": "Taşıma",
+        "command": "Komut",
+        "args": "Bağımsız değişkenler",
+        "cwd": "Çalışma dizini",
+        "url": "URL",
+        "headers": "Başlıklar",
+        "tools": "Araçlar",
+        "test": "Bağlantıyı sına",
+        "testOk": "Bağlandı",
+        "testFailed": "Bağlantı başarısız"
+      }
     }
   }
 }

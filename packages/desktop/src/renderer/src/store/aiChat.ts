@@ -5,17 +5,21 @@ import type {
   AiChatMessage,
   AiChatSession,
   AiChatSessionMeta,
+  AiMcpServerConfig,
+  AiMcpToolInfo,
   AiMessagePart,
+  AiSkillMeta,
   AiStreamEvent,
   AiTextPart,
   AiThinkingPart,
-  AiToolCallPart
+  AiToolCallPart,
+  AiToolSchema
 } from '@shared/types/aiChat'
 import { AI_TOOLS, buildSystemPrompt, DOC_CONTEXT_MAX_LENGTH } from '@/ai/prompt'
 import { executeAiTool, getActiveDocumentMarkdown } from '@/ai/tools'
+import type { AiReplyDiagramLang } from '@/ai/tools'
 
-const isToolCallPart = (part: AiMessagePart): part is AiToolCallPart =>
-  part.type === 'tool-call'
+const isToolCallPart = (part: AiMessagePart): part is AiToolCallPart => part.type === 'tool-call'
 
 const MAX_TOOL_ROUNDS = 8
 const SESSION_TITLE_MAX_LENGTH = 40
@@ -37,7 +41,9 @@ export const useAiChatStore = defineStore('aiChat', () => {
     providers: [],
     activeProviderId: '',
     activeModel: '',
-    thinkingLevel: 'off'
+    thinkingLevel: 'off',
+    mcpServers: [],
+    disabledSkills: []
   })
   const sessions = ref<AiChatSessionMeta[]>([])
   const activeSession = ref<AiChatSession | null>(null)
@@ -48,6 +54,9 @@ export const useAiChatStore = defineStore('aiChat', () => {
   const streaming = ref(false)
   const historyVisible = ref(false)
   const settingsVisible = ref(false)
+  const skills = ref<AiSkillMeta[]>([])
+  const mcpTools = ref<AiMcpToolInfo[]>([])
+  const mcpErrors = ref<Array<{ server: string; error: string }>>([])
 
   let requestSeq = 0
   let activeRequestId = ''
@@ -63,6 +72,40 @@ export const useAiChatStore = defineStore('aiChat', () => {
     }
   }
 
+  const LIST_SKILLS = async(): Promise<void> => {
+    try {
+      skills.value = await window.aiChat.listSkills()
+    } catch {
+      skills.value = []
+    }
+  }
+
+  const LIST_MCP_TOOLS = async(): Promise<void> => {
+    try {
+      const result = await window.aiChat.listMcpTools()
+      mcpTools.value = result.tools
+      mcpErrors.value = result.errors
+    } catch {
+      // Unavailable MCP keeps the chat usable with built-in tools only.
+      mcpTools.value = []
+      mcpErrors.value = []
+    }
+  }
+
+  const REFRESH_MCP_SERVER = async(server: AiMcpServerConfig | string): Promise<boolean> => {
+    try {
+      const result = await window.aiChat.refreshMcpServer(toPlain(server))
+      if (!result.ok)
+        mcpErrors.value = [
+          { server: typeof server === 'string' ? server : server.name, error: result.error ?? '' }
+        ]
+      await LIST_MCP_TOOLS()
+      return result.ok
+    } catch {
+      return false
+    }
+  }
+
   const INIT_CONFIG = async(): Promise<void> => {
     try {
       const loaded = await window.aiChat.getConfig()
@@ -74,6 +117,8 @@ export const useAiChatStore = defineStore('aiChat', () => {
       unsubscribeEvents = window.aiChat.onChatEvent(handleChatEvent)
     }
     await LIST_SESSIONS()
+    await LIST_SKILLS()
+    await LIST_MCP_TOOLS()
   }
 
   // Resolves to null on success, else the error text for UI surfacing.
@@ -81,6 +126,8 @@ export const useAiChatStore = defineStore('aiChat', () => {
     try {
       await window.aiChat.updateConfig(toPlain(next))
       config.value = next
+      // Skills/MCP availability depends on the saved config, so refresh both.
+      await Promise.all([LIST_SKILLS(), LIST_MCP_TOOLS()])
       return null
     } catch (error) {
       console.error('[aiChat] failed to update config', error)
@@ -104,7 +151,7 @@ export const useAiChatStore = defineStore('aiChat', () => {
   }
 
   const REMOVE_REFERENCE = (id: string): void => {
-    references.value = references.value.filter(item => item.id !== id)
+    references.value = references.value.filter((item) => item.id !== id)
   }
 
   const NEW_SESSION = (): void => {
@@ -238,7 +285,7 @@ export const useAiChatStore = defineStore('aiChat', () => {
   // context window still cannot produce an unbounded payload.
   const docContextCharLimit = (): number => {
     const provider = config.value.providers.find(
-      item => item.id === config.value.activeProviderId
+      (item) => item.id === config.value.activeProviderId
     )
     if (!provider?.contextTokens) return DOC_CONTEXT_MAX_LENGTH
     return Math.min(120000, Math.max(4000, Math.floor(provider.contextTokens * 3)))
@@ -250,12 +297,28 @@ export const useAiChatStore = defineStore('aiChat', () => {
     buildSystemPrompt({
       docMarkdown: docContextEnabled.value ? getActiveDocumentMarkdown() : null,
       references: turnReferences,
-      maxDocChars: docContextCharLimit()
+      maxDocChars: docContextCharLimit(),
+      skills: skills.value
+        .filter((skill) => skill.enabled)
+        .map((skill) => ({ name: skill.name, description: skill.description }))
     })
 
-  const runStreamRequest = (turnReferences: { text: string; location?: string }[]): Promise<'done' | 'aborted' | 'error'> => {
-    return new Promise(resolve => {
-      settleCurrentRequest = stop => {
+  // Built-in tools plus the tools advertised by enabled MCP servers, namespaced
+  // so the executor can route them back over IPC.
+  const availableTools = (): AiToolSchema[] => [
+    ...AI_TOOLS,
+    ...mcpTools.value.map((tool) => ({
+      name: `mcp__${tool.server}__${tool.name}`,
+      description: tool.description ?? `MCP tool provided by ${tool.server}`,
+      parameters: tool.inputSchema
+    }))
+  ]
+
+  const runStreamRequest = (
+    turnReferences: { text: string; location?: string }[]
+  ): Promise<'done' | 'aborted' | 'error'> => {
+    return new Promise((resolve) => {
+      settleCurrentRequest = (stop) => {
         settleCurrentRequest = null
         resolve(stop)
       }
@@ -266,7 +329,7 @@ export const useAiChatStore = defineStore('aiChat', () => {
       }
       activeRequestId = `ai-${createId()}-${requestSeq++}`
       const provider = config.value.providers.find(
-        item => item.id === config.value.activeProviderId
+        (item) => item.id === config.value.activeProviderId
       )
       void window.aiChat
         .startChat({
@@ -284,9 +347,11 @@ export const useAiChatStore = defineStore('aiChat', () => {
           thinkingLevel: config.value.thinkingLevel,
           system: buildRequestSystem(turnReferences),
           messages: toPlain(session.messages),
-          tools: AI_TOOLS
+          // MCP tool schemas carry nested reactive proxies from the store;
+          // contextBridge rejects them ("An object could not be cloned").
+          tools: toPlain(availableTools())
         })
-        .catch(error => {
+        .catch((error) => {
           const failure: AiTextPart = {
             type: 'text',
             text: `\n\n> ⚠️ ${error instanceof Error ? error.message : String(error)}`
@@ -299,9 +364,7 @@ export const useAiChatStore = defineStore('aiChat', () => {
 
   const pendingToolCalls = (assistant: AiChatMessage): AiToolCallPart[] => {
     const answered = new Set(
-      assistant.parts
-        .filter(part => part.type === 'tool-result')
-        .map(part => part.toolCallId)
+      assistant.parts.filter((part) => part.type === 'tool-result').map((part) => part.toolCallId)
     )
     return assistant.parts.filter(
       (part): part is AiToolCallPart => isToolCallPart(part) && !answered.has(part.id)
@@ -311,7 +374,9 @@ export const useAiChatStore = defineStore('aiChat', () => {
   const SEND_PROMPT = async(prompt: string): Promise<void> => {
     const trimmed = prompt.trim()
     if (!trimmed || streaming.value) return
-    const provider = config.value.providers.find(item => item.id === config.value.activeProviderId)
+    const provider = config.value.providers.find(
+      (item) => item.id === config.value.activeProviderId
+    )
     if (!provider || !config.value.activeModel) {
       settingsVisible.value = true
       return
@@ -333,7 +398,7 @@ export const useAiChatStore = defineStore('aiChat', () => {
 
     streaming.value = true
     // References are consumed by the request that carries them.
-    const turnReferences = references.value.map(item => ({
+    const turnReferences = references.value.map((item) => ({
       text: item.text,
       ...(item.location ? { location: item.location } : {})
     }))
@@ -373,8 +438,12 @@ export const useAiChatStore = defineStore('aiChat', () => {
     }
   }
 
-  const insertSvgFromMessage = async(svg: string): Promise<void> => {
-    await executeAiTool({ name: 'insert_svg', args: { svg } })
+  const insertDiagramFromMessage = async(
+    lang: AiReplyDiagramLang,
+    source: string
+  ): Promise<void> => {
+    const name = lang === 'svg' ? 'insert_svg' : `insert_${lang}`
+    await executeAiTool({ name, args: { [lang]: source } })
   }
 
   return {
@@ -388,9 +457,15 @@ export const useAiChatStore = defineStore('aiChat', () => {
     streaming,
     historyVisible,
     settingsVisible,
+    skills,
+    mcpTools,
+    mcpErrors,
     INIT_CONFIG,
     UPDATE_CONFIG,
     LIST_SESSIONS,
+    LIST_SKILLS,
+    LIST_MCP_TOOLS,
+    REFRESH_MCP_SERVER,
     TOGGLE_PANEL,
     SET_PANEL_WIDTH,
     ADD_REFERENCE,
@@ -400,6 +475,6 @@ export const useAiChatStore = defineStore('aiChat', () => {
     DELETE_SESSION,
     ABORT,
     SEND_PROMPT,
-    insertSvgFromMessage
+    insertDiagramFromMessage
   }
 })

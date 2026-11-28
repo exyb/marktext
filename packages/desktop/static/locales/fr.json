@@ -1103,12 +1103,17 @@
       "copied": "Copié",
       "insertSvg": "Insérer le SVG dans le document",
       "emptyHint": "Demandez à l’IA ou laissez-la modifier le document actuel.",
-      "emptyHintSub": "Sans fournisseur configuré, ouvrez d’abord les paramètres du modèle."
+      "emptyHintSub": "Sans fournisseur configuré, ouvrez d’abord les paramètres du modèle.",
+      "insertMermaid": "Insérer le diagramme Mermaid dans le document",
+      "insertPlantuml": "Insérer le diagramme PlantUML dans le document"
     },
     "tools": {
       "updateDocument": "Mettre à jour le document",
       "replaceText": "Remplacer le texte",
-      "insertSvg": "Insérer le SVG"
+      "insertSvg": "Insérer le SVG",
+      "insertMermaid": "Insérer le diagramme Mermaid",
+      "insertPlantuml": "Insérer le diagramme PlantUML",
+      "loadSkill": "Charger une compétence"
     },
     "settings": {
       "title": "Paramètres du modèle",
@@ -1140,7 +1145,29 @@
       "testOk": "Connecté ({latency}ms)",
       "defaultValue": "Par défaut",
       "saved": "Paramètres enregistrés",
-      "saveFailed": "Échec de l’enregistrement"
+      "saveFailed": "Échec de l’enregistrement",
+      "skills": {
+        "title": "Compétences",
+        "refresh": "Actualiser",
+        "openFolder": "Ouvrir le dossier",
+        "empty": "Aucune compétence trouvée. Créez <userData>/ai-chat/skills/<name>/SKILL.md puis actualisez."
+      },
+      "mcp": {
+        "title": "Serveurs MCP",
+        "add": "Ajouter un serveur",
+        "empty": "Aucun serveur MCP configuré.",
+        "namePlaceholder": "Tirets bas interdits",
+        "transport": "Transport",
+        "command": "Commande",
+        "args": "Arguments",
+        "cwd": "Répertoire de travail",
+        "url": "URL",
+        "headers": "En-têtes",
+        "tools": "Outils",
+        "test": "Tester la connexion",
+        "testOk": "Connecté",
+        "testFailed": "Échec de la connexion"
+      }
     }
   }
 }

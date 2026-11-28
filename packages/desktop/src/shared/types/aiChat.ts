@@ -26,11 +26,57 @@ export interface AiProviderConfig {
 
 export type AiThinkingLevel = 'off' | 'low' | 'medium' | 'high'
 
+export type AiMcpTransport = 'stdio' | 'http' | 'sse'
+
+export interface AiMcpServerConfig {
+  // Tool names are joined as `mcp__<name>__<tool>`, so underscores are
+  // forbidden here to keep the joined name parseable.
+  name: string
+  transport: AiMcpTransport
+  // stdio transport: local command to spawn.
+  command?: string
+  args?: string[]
+  env?: Record<string, string>
+  cwd?: string
+  // http / sse transport: remote endpoint.
+  url?: string
+  headers?: Record<string, string>
+  enabled: boolean
+}
+
+export interface AiMcpToolInfo {
+  server: string
+  name: string
+  description?: string
+  // JSON schema of the tool arguments.
+  inputSchema: Record<string, unknown>
+}
+
+export type AiMcpToolResult = { ok: true; content: string } | { ok: false; error: string }
+
+export interface AiMcpListResult {
+  tools: AiMcpToolInfo[]
+  errors: Array<{ server: string; error: string }>
+}
+
+export interface AiSkillMeta {
+  name: string
+  description: string
+  enabled: boolean
+}
+
+export interface AiSkillContent extends AiSkillMeta {
+  content: string
+}
+
 export interface AiChatConfig {
   providers: AiProviderConfig[]
   activeProviderId: string
   activeModel: string
   thinkingLevel: AiThinkingLevel
+  mcpServers: AiMcpServerConfig[]
+  // Skills default to enabled; the list holds the exceptions.
+  disabledSkills: string[]
 }
 
 export interface AiTextPart {
@@ -96,7 +142,10 @@ export interface AiToolSchema {
 
 export interface AiChatRequest {
   requestId: string
-  provider: Pick<AiProviderConfig, 'type' | 'baseUrl' | 'apiKey' | 'maxOutputTokens' | 'temperature'>
+  provider: Pick<
+    AiProviderConfig,
+    'type' | 'baseUrl' | 'apiKey' | 'maxOutputTokens' | 'temperature'
+  >
   model: string
   thinkingLevel: AiThinkingLevel
   // Session messages verbatim; document context and references ride in `system`.
@@ -111,17 +160,14 @@ export interface AiProviderCredentials {
   apiKey: string
 }
 
-export type AiModelListResult =
-  | { ok: true; models: string[] }
-  | { ok: false; error: string }
+export type AiModelListResult = { ok: true; models: string[] } | { ok: false; error: string }
 
 export interface AiModelProbeRequest extends AiProviderCredentials {
   model: string
 }
 
 export type AiModelProbeResult =
-  | { ok: true; detail: string; latencyMs: number }
-  | { ok: false; error: string }
+  { ok: true; detail: string; latencyMs: number } | { ok: false; error: string }
 
 export type AiStreamEvent =
   | { type: 'text-delta'; text: string }

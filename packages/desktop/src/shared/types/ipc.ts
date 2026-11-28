@@ -1,11 +1,25 @@
-import type { ProjectRootsSnapshot, ProjectTreeEvent, SidebarMoveRequest, SidebarMoveResult } from './project'
+import type {
+  ProjectRootsSnapshot,
+  ProjectTreeEvent,
+  SidebarMoveRequest,
+  SidebarMoveResult
+} from './project'
 /**
  * Cross-process IPC contract: invoke returns a Promise, send is fire-and-forget,
  * sync returns directly, and main events push payloads to renderer listeners.
  */
 
 import type { IKeyboardLayoutInfo, IKeyboardMapping } from 'native-keymap'
-import type { TabOptions, SidebarOpenOptions, PageOptions, ExportType, SerializedStat, LineEnding, FileChangeDetail, PandocExportPayload } from './files'
+import type {
+  TabOptions,
+  SidebarOpenOptions,
+  PageOptions,
+  ExportType,
+  SerializedStat,
+  LineEnding,
+  FileChangeDetail,
+  PandocExportPayload
+} from './files'
 import type { MenuTemplate, MenuPopupPosition } from './menu'
 import type { PandocCommandInfo } from './pandoc'
 import type {
@@ -13,10 +27,15 @@ import type {
   AiChatRequest,
   AiChatSession,
   AiChatSessionMeta,
+  AiMcpListResult,
+  AiMcpServerConfig,
+  AiMcpToolResult,
   AiModelListResult,
   AiModelProbeRequest,
   AiModelProbeResult,
   AiProviderCredentials,
+  AiSkillContent,
+  AiSkillMeta,
   AiStreamEvent
 } from './aiChat'
 
@@ -27,10 +46,15 @@ export type {
   AiChatRequest,
   AiChatSession,
   AiChatSessionMeta,
+  AiMcpListResult,
+  AiMcpServerConfig,
+  AiMcpToolResult,
   AiModelListResult,
   AiModelProbeRequest,
   AiModelProbeResult,
   AiProviderCredentials,
+  AiSkillContent,
+  AiSkillMeta,
   AiStreamEvent
 } from './aiChat'
 
@@ -124,6 +148,20 @@ export interface IpcInvokeChannels extends StateIpcInvokeChannels {
   'mt::ai::chat-abort': { args: [requestId: string]; ret: boolean }
   'mt::ai::fetch-models': { args: [credentials: AiProviderCredentials]; ret: AiModelListResult }
   'mt::ai::test-model': { args: [request: AiModelProbeRequest]; ret: AiModelProbeResult }
+  'mt::ai::skills-list': { args: []; ret: AiSkillMeta[] }
+  'mt::ai::skill-read': { args: [name: string]; ret: AiSkillContent | null }
+  'mt::ai::skills-open-folder': { args: []; ret: string }
+  'mt::ai::mcp-list-tools': { args: []; ret: AiMcpListResult }
+  'mt::ai::mcp-call-tool': {
+    args: [request: { server: string; tool: string; args: Record<string, unknown> }]
+    ret: AiMcpToolResult
+  }
+  'mt::ai::mcp-refresh': {
+    // A name resolves against the saved config; a full config object tests an
+    // unsaved settings draft directly.
+    args: [server: string | AiMcpServerConfig]
+    ret: { ok: boolean; error?: string }
+  }
   'mt::rg::start': { args: [req: unknown]; ret: { searchId: string } }
   'mt::shell::open-external': { args: [url: string]; ret: void }
   'mt::shell::open-path': { args: [fullPath: string]; ret: string }

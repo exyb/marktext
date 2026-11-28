@@ -1103,12 +1103,17 @@
       "copied": "복사됨",
       "insertSvg": "SVG를 문서에 삽입",
       "emptyHint": "AI에게 질문하거나 현재 문서 편집을 요청하세요.",
-      "emptyHintSub": "공급자가 설정되지 않았다면 먼저 모델 설정을 여세요."
+      "emptyHintSub": "공급자가 설정되지 않았다면 먼저 모델 설정을 여세요.",
+      "insertMermaid": "Mermaid를 문서에 삽입",
+      "insertPlantuml": "PlantUML를 문서에 삽입"
     },
     "tools": {
       "updateDocument": "문서 업데이트",
       "replaceText": "텍스트 바꾸기",
-      "insertSvg": "SVG 삽입"
+      "insertSvg": "SVG 삽입",
+      "insertMermaid": "Mermaid 삽입",
+      "insertPlantuml": "PlantUML 삽입",
+      "loadSkill": "스킬 불러오기"
     },
     "settings": {
       "title": "모델 설정",
@@ -1140,7 +1145,29 @@
       "testOk": "연결 성공({latency}ms)",
       "defaultValue": "기본값",
       "saved": "설정이 저장되었습니다",
-      "saveFailed": "저장 실패"
+      "saveFailed": "저장 실패",
+      "skills": {
+        "title": "스킬",
+        "refresh": "새로 고침",
+        "openFolder": "폴더 열기",
+        "empty": "스킬이 없습니다. <userData>/ai-chat/skills/<name>/SKILL.md 파일을 만든 후 새로 고침하세요."
+      },
+      "mcp": {
+        "title": "MCP 서버",
+        "add": "서버 추가",
+        "empty": "구성된 MCP 서버가 없습니다.",
+        "namePlaceholder": "밑줄(_)은 사용할 수 없습니다",
+        "transport": "전송 방식",
+        "command": "명령",
+        "args": "인수",
+        "cwd": "작업 디렉터리",
+        "url": "URL",
+        "headers": "헤더",
+        "tools": "도구",
+        "test": "연결 테스트",
+        "testOk": "연결됨",
+        "testFailed": "연결 실패"
+      }
     }
   }
 }

@@ -1103,12 +1103,17 @@
       "copied": "Kopiert",
       "insertSvg": "SVG ins Dokument einfügen",
       "emptyHint": "Fragen Sie die KI oder lassen Sie sie das aktuelle Dokument direkt bearbeiten.",
-      "emptyHintSub": "Ohne Anbieter bitte zuerst die Modelleinstellungen öffnen."
+      "emptyHintSub": "Ohne Anbieter bitte zuerst die Modelleinstellungen öffnen.",
+      "insertMermaid": "Mermaid ins Dokument einfügen",
+      "insertPlantuml": "PlantUML ins Dokument einfügen"
     },
     "tools": {
       "updateDocument": "Dokument aktualisieren",
       "replaceText": "Text ersetzen",
-      "insertSvg": "SVG einfügen"
+      "insertSvg": "SVG einfügen",
+      "insertMermaid": "Mermaid-Diagramm einfügen",
+      "insertPlantuml": "PlantUML-Diagramm einfügen",
+      "loadSkill": "Fähigkeit laden"
     },
     "settings": {
       "title": "Modelleinstellungen",
@@ -1140,7 +1145,29 @@
       "testOk": "Verbunden ({latency}ms)",
       "defaultValue": "Standard",
       "saved": "Einstellungen gespeichert",
-      "saveFailed": "Speichern fehlgeschlagen"
+      "saveFailed": "Speichern fehlgeschlagen",
+      "skills": {
+        "title": "Fähigkeiten",
+        "refresh": "Aktualisieren",
+        "openFolder": "Ordner öffnen",
+        "empty": "Keine Fähigkeiten gefunden. Erstellen Sie <userData>/ai-chat/skills/<name>/SKILL.md und aktualisieren Sie."
+      },
+      "mcp": {
+        "title": "MCP-Server",
+        "add": "Server hinzufügen",
+        "empty": "Keine MCP-Server konfiguriert.",
+        "namePlaceholder": "Keine Unterstriche erlaubt",
+        "transport": "Transport",
+        "command": "Befehl",
+        "args": "Argumente",
+        "cwd": "Arbeitsverzeichnis",
+        "url": "URL",
+        "headers": "Header",
+        "tools": "Werkzeuge",
+        "test": "Verbindung testen",
+        "testOk": "Verbunden",
+        "testFailed": "Verbindung fehlgeschlagen"
+      }
     }
   }
 }

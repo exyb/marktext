@@ -1106,12 +1106,17 @@
       "copied": "已複製",
       "insertSvg": "插入 SVG 到文件",
       "emptyHint": "向 AI 提問,或讓它直接修改當前文件。",
-      "emptyHintSub": "尚未設定服務商時請先進行模型設定。"
+      "emptyHintSub": "尚未設定服務商時請先進行模型設定。",
+      "insertMermaid": "插入 Mermaid 圖表到檔案",
+      "insertPlantuml": "插入 PlantUML 圖表到檔案"
     },
     "tools": {
       "updateDocument": "更新文件",
       "replaceText": "替換文字",
-      "insertSvg": "插入 SVG"
+      "insertSvg": "插入 SVG",
+      "insertMermaid": "插入 Mermaid 圖",
+      "insertPlantuml": "插入 PlantUML 圖",
+      "loadSkill": "載入技能"
     },
     "settings": {
       "title": "模型設定",
@@ -1143,7 +1148,29 @@
       "testOk": "連線成功({latency}ms)",
       "defaultValue": "預設",
       "saved": "設定已儲存",
-      "saveFailed": "儲存失敗"
+      "saveFailed": "儲存失敗",
+      "skills": {
+        "title": "技能 (Skills)",
+        "refresh": "重新整理",
+        "openFolder": "開啟資料夾",
+        "empty": "找不到技能。請在 <userData>/ai-chat/skills/<名稱>/SKILL.md 建立後重新整理。"
+      },
+      "mcp": {
+        "title": "MCP 伺服器",
+        "add": "新增伺服器",
+        "empty": "尚未設定 MCP 伺服器。",
+        "namePlaceholder": "名稱不可包含底線",
+        "transport": "傳輸方式",
+        "command": "命令",
+        "args": "參數",
+        "cwd": "工作目錄",
+        "url": "URL",
+        "headers": "標頭",
+        "tools": "工具",
+        "test": "測試連線",
+        "testOk": "連線成功",
+        "testFailed": "連線失敗"
+      }
     }
   }
 }

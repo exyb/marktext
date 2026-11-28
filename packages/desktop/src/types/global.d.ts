@@ -17,10 +17,15 @@ import type {
   AiChatRequest,
   AiChatSession,
   AiChatSessionMeta,
+  AiMcpListResult,
+  AiMcpServerConfig,
+  AiMcpToolResult,
   AiModelListResult,
   AiModelProbeRequest,
   AiModelProbeResult,
   AiProviderCredentials,
+  AiSkillContent,
+  AiSkillMeta,
   AiStreamEvent
 } from '@shared/types/aiChat'
 
@@ -133,6 +138,16 @@ declare global {
     abortChat(requestId: string): Promise<boolean>
     fetchModels(credentials: AiProviderCredentials): Promise<AiModelListResult>
     testModel(request: AiModelProbeRequest): Promise<AiModelProbeResult>
+    listSkills(): Promise<AiSkillMeta[]>
+    readSkill(name: string): Promise<AiSkillContent | null>
+    openSkillsFolder(): Promise<string>
+    listMcpTools(): Promise<AiMcpListResult>
+    mcpCallTool(request: {
+      server: string
+      tool: string
+      args: Record<string, unknown>
+    }): Promise<AiMcpToolResult>
+    refreshMcpServer(server: string | AiMcpServerConfig): Promise<{ ok: boolean; error?: string }>
     onChatEvent(handler: (requestId: string, event: AiStreamEvent) => void): () => void
   }
 

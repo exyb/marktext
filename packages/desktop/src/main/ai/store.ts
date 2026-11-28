@@ -6,6 +6,7 @@ import type {
   AiChatMessage,
   AiChatSession,
   AiChatSessionMeta,
+  AiMcpServerConfig,
   AiMessagePart,
   AiProviderConfig,
   AiProviderType,
@@ -17,12 +18,18 @@ const SESSION_ID_RE = /^[A-Za-z0-9_-]+$/
 
 const THINKING_LEVELS: AiThinkingLevel[] = ['off', 'low', 'medium', 'high']
 const PROVIDER_TYPES: AiProviderType[] = ['openai-compatible', 'anthropic']
+const MCP_TRANSPORTS: AiMcpServerConfig['transport'][] = ['stdio', 'http', 'sse']
+// Tool names are joined as `mcp__<server>__<tool>`; an underscore in the
+// server name would make the joined name ambiguous.
+const MCP_SERVER_NAME_RE = /^[A-Za-z0-9-]+$/
 
 const defaultConfig = (): AiChatConfig => ({
   providers: [],
   activeProviderId: '',
   activeModel: '',
-  thinkingLevel: 'off'
+  thinkingLevel: 'off',
+  mcpServers: [],
+  disabledSkills: []
 })
 
 const asString = (value: unknown, fallback: string): string =>
@@ -58,6 +65,47 @@ const parseProvider = (value: unknown): AiProviderConfig | null => {
   }
 }
 
+const parseMcpServer = (value: unknown): AiMcpServerConfig | null => {
+  if (typeof value !== 'object' || value === null) return null
+  const raw = value as Record<string, unknown>
+  const name = asString(raw.name, '')
+  if (!MCP_SERVER_NAME_RE.test(name)) return null
+  const transport = MCP_TRANSPORTS.includes(raw.transport as AiMcpServerConfig['transport'])
+    ? (raw.transport as AiMcpServerConfig['transport'])
+    : 'stdio'
+  // Each transport has one mandatory field; servers missing it are dropped so
+  // a half-edited config cannot break every chat request.
+  if (transport === 'stdio' && !asString(raw.command, '')) return null
+  if (transport !== 'stdio' && !/^https?:\/\//i.test(asString(raw.url, ''))) return null
+  const asStringRecord = (input: unknown): Record<string, string> | undefined => {
+    if (typeof input !== 'object' || input === null) return undefined
+    const entries = Object.entries(input as Record<string, unknown>).filter(
+      (entry): entry is [string, string] => typeof entry[1] === 'string'
+    )
+    return entries.length > 0 ? Object.fromEntries(entries) : undefined
+  }
+  const env = asStringRecord(raw.env)
+  const headers = asStringRecord(raw.headers)
+  return {
+    name,
+    transport,
+    ...(transport === 'stdio'
+      ? {
+        command: asString(raw.command, ''),
+        ...(Array.isArray(raw.args)
+          ? { args: raw.args.filter((item): item is string => typeof item === 'string') }
+          : {}),
+        ...(env ? { env } : {}),
+        ...(asString(raw.cwd, '') ? { cwd: asString(raw.cwd, '') } : {})
+      }
+      : {
+        url: asString(raw.url, ''),
+        ...(headers ? { headers } : {})
+      }),
+    enabled: raw.enabled !== false
+  }
+}
+
 const parseConfig = (value: unknown): AiChatConfig => {
   if (typeof value !== 'object' || value === null) {
     throw new Error('AI chat config file is malformed')
@@ -68,7 +116,12 @@ const parseConfig = (value: unknown): AiChatConfig => {
       .map(parseProvider)
       .filter((provider): provider is AiProviderConfig => provider !== null)
     : []
-  const activeProvider = providers.find(provider => provider.id === raw.activeProviderId)
+  const mcpServers = Array.isArray(raw.mcpServers)
+    ? raw.mcpServers
+      .map(parseMcpServer)
+      .filter((server): server is AiMcpServerConfig => server !== null)
+    : []
+  const activeProvider = providers.find((provider) => provider.id === raw.activeProviderId)
   return {
     providers,
     activeProviderId: activeProvider ? activeProvider.id : '',
@@ -77,7 +130,9 @@ const parseConfig = (value: unknown): AiChatConfig => {
       : '',
     thinkingLevel: THINKING_LEVELS.includes(raw.thinkingLevel as AiThinkingLevel)
       ? (raw.thinkingLevel as AiThinkingLevel)
-      : 'off'
+      : 'off',
+    mcpServers,
+    disabledSkills: asStringArray(raw.disabledSkills)
   }
 }
 
@@ -128,7 +183,9 @@ const parseSession = (value: unknown): AiChatSession => {
         if (typeof message !== 'object' || message === null) return null
         const item = message as Record<string, unknown>
         const parts = Array.isArray(item.parts)
-          ? item.parts.map(parseMessagePart).filter((part): part is AiMessagePart => part !== null)
+          ? item.parts
+            .map(parseMessagePart)
+            .filter((part): part is AiMessagePart => part !== null)
           : []
         return {
           id: asString(item.id, ''),
@@ -178,11 +235,13 @@ export class AiChatStore {
     if (!SESSION_ID_RE.test(id)) throw new Error(`Invalid AI chat session id: ${id}`)
     let file = this._sessionFiles.get(id)
     if (!file) {
-      file = new AtomicJsonFile(
-        path.join(this._sessionsDir, `${id}.json`),
-        parseSession,
-        () => ({ id, title: '', createdAt: 0, updatedAt: 0, messages: [] })
-      )
+      file = new AtomicJsonFile(path.join(this._sessionsDir, `${id}.json`), parseSession, () => ({
+        id,
+        title: '',
+        createdAt: 0,
+        updatedAt: 0,
+        messages: []
+      }))
       this._sessionFiles.set(id, file)
     }
     return file

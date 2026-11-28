@@ -1102,12 +1102,17 @@
       "copied": "Gekopieerd",
       "insertSvg": "SVG in document invoegen",
       "emptyHint": "Vraag de AI of laat het de huidige document direct bewerken.",
-      "emptyHintSub": "Zonder geconfigureerde provider eerst de modelinstellingen openen."
+      "emptyHintSub": "Zonder geconfigureerde provider eerst de modelinstellingen openen.",
+      "insertMermaid": "Mermaid in document invoegen",
+      "insertPlantuml": "PlantUML in document invoegen"
     },
     "tools": {
       "updateDocument": "Document bijwerken",
       "replaceText": "Tekst vervangen",
-      "insertSvg": "SVG invoegen"
+      "insertSvg": "SVG invoegen",
+      "insertMermaid": "Mermaid invoegen",
+      "insertPlantuml": "PlantUML invoegen",
+      "loadSkill": "Vaardigheid laden"
     },
     "settings": {
       "title": "Modelinstellingen",
@@ -1139,7 +1144,29 @@
       "testOk": "Verbonden ({latency}ms)",
       "defaultValue": "Standaard",
       "saved": "Instellingen opgeslagen",
-      "saveFailed": "Opslaan mislukt"
+      "saveFailed": "Opslaan mislukt",
+      "skills": {
+        "title": "Vaardigheden",
+        "refresh": "Vernieuwen",
+        "openFolder": "Map openen",
+        "empty": "Geen vaardigheden gevonden. Maak <userData>/ai-chat/skills/<name>/SKILL.md aan en vernieuw."
+      },
+      "mcp": {
+        "title": "MCP-servers",
+        "add": "Server toevoegen",
+        "empty": "Geen MCP-servers geconfigureerd.",
+        "namePlaceholder": "Underscores niet toegestaan",
+        "transport": "Transport",
+        "command": "Opdracht",
+        "args": "Argumenten",
+        "cwd": "Werkmap",
+        "url": "URL",
+        "headers": "Kopteksten",
+        "tools": "Hulpmiddelen",
+        "test": "Verbinding testen",
+        "testOk": "Verbonden",
+        "testFailed": "Verbinding mislukt"
+      }
     }
   }
 }

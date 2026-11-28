@@ -1115,12 +1115,17 @@
       "copied": "Copied",
       "insertSvg": "Insert SVG into document",
       "emptyHint": "Ask the AI, or let it edit the current document directly.",
-      "emptyHintSub": "Configure a provider first if none is set."
+      "emptyHintSub": "Configure a provider first if none is set.",
+      "insertMermaid": "Insert Mermaid into document",
+      "insertPlantuml": "Insert PlantUML into document"
     },
     "tools": {
       "updateDocument": "Update document",
       "replaceText": "Replace text",
-      "insertSvg": "Insert SVG"
+      "insertSvg": "Insert SVG",
+      "insertMermaid": "Insert Mermaid",
+      "insertPlantuml": "Insert PlantUML",
+      "loadSkill": "Load skill"
     },
     "settings": {
       "title": "Model settings",
@@ -1152,7 +1157,29 @@
       "testOk": "Connected ({latency}ms)",
       "defaultValue": "Default",
       "saved": "Settings saved",
-      "saveFailed": "Failed to save settings"
+      "saveFailed": "Failed to save settings",
+      "skills": {
+        "title": "Skills",
+        "refresh": "Refresh",
+        "openFolder": "Open folder",
+        "empty": "No skills found. Create <userData>/ai-chat/skills/<name>/SKILL.md and refresh."
+      },
+      "mcp": {
+        "title": "MCP servers",
+        "add": "Add server",
+        "empty": "No MCP servers configured.",
+        "namePlaceholder": "Underscores are not allowed",
+        "transport": "Transport",
+        "command": "Command",
+        "args": "Arguments",
+        "cwd": "Working directory",
+        "url": "URL",
+        "headers": "Headers",
+        "tools": "Tools",
+        "test": "Test connection",
+        "testOk": "Connected",
+        "testFailed": "Connection failed"
+      }
     }
   }
 }

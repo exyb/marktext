@@ -10,12 +10,12 @@
         class="message-actions"
       >
         <button
-          v-if="svgFence"
+          v-if="replyDiagram"
           class="mini-button"
           type="button"
-          @click="insertSvg"
+          @click="insertReplyDiagram"
         >
-          {{ t('aiChat.message.insertSvg') }}
+          {{ replyDiagramLabel }}
         </button>
         <button
           class="mini-button"
@@ -37,67 +37,72 @@
 
     <template v-else>
       <div
-        v-for="(part, index) in message.parts"
-        :key="index"
-        class="message-part"
+        ref="partsEl"
+        class="message-parts"
       >
         <div
-          v-if="part.type === 'thinking'"
-          class="thinking-block"
+          v-for="(part, index) in message.parts"
+          :key="index"
+          class="message-part"
         >
-          <button
-            class="thinking-toggle"
-            type="button"
-            @click="toggle(index)"
-          >
-            <span
-              class="chevron"
-              :class="{ 'is-open': isOpen(index) }"
-            >▸</span>
-            {{ t('aiChat.message.thinking') }}
-            <span
-              v-if="streaming && isLast(index)"
-              class="thinking-ellipsis"
-            >…</span>
-          </button>
           <div
-            v-show="isOpen(index)"
-            class="thinking-body"
+            v-if="part.type === 'thinking'"
+            class="thinking-block"
           >
-            {{ part.text }}
+            <button
+              class="thinking-toggle"
+              type="button"
+              @click="toggle(index)"
+            >
+              <span
+                class="chevron"
+                :class="{ 'is-open': isOpen(index) }"
+              >▸</span>
+              {{ t('aiChat.message.thinking') }}
+              <span
+                v-if="streaming && isLast(index)"
+                class="thinking-ellipsis"
+              >…</span>
+            </button>
+            <div
+              v-show="isOpen(index)"
+              class="thinking-body"
+            >
+              {{ part.text }}
+            </div>
           </div>
-        </div>
 
-        <!-- eslint-disable vue/no-v-html -- renderChatMarkdown sanitizes via DOMPurify -->
-        <div
-          v-else-if="part.type === 'text'"
-          class="text-part"
-          v-html="renderHtml(part.text)"
-        />
-        <!-- eslint-enable vue/no-v-html -->
+          <!-- eslint-disable vue/no-v-html -- renderChatMarkdown sanitizes via DOMPurify -->
+          <div
+            v-else-if="part.type === 'text'"
+            class="text-part"
+            v-html="renderHtml(part.text)"
+          />
+          <!-- eslint-enable vue/no-v-html -->
 
-        <div
-          v-else-if="part.type === 'tool-call'"
-          class="tool-card"
-        >
-          <div class="tool-card-header">
-            <span class="tool-name">{{ toolLabel(part.name) }}</span>
-            <span
-              class="tool-status"
-              :class="statusClass(part)"
-            >{{ statusLabel(part) }}</span>
+          <div
+            v-else-if="part.type === 'tool-call'"
+            class="tool-card"
+          >
+            <div class="tool-card-header">
+              <span class="tool-name">{{ toolLabel(part.name) }}</span>
+              <span
+                class="tool-status"
+                :class="statusClass(part)"
+              >{{ statusLabel(part) }}</span>
+            </div>
+            <div class="tool-args">
+              <pre>{{ formatArgs(part.args) }}</pre>
+            </div>
           </div>
-          <div class="tool-args">
-            <pre>{{ formatArgs(part.args) }}</pre>
-          </div>
-        </div>
 
-        <div
-          v-else-if="part.type === 'tool-result'"
-          class="tool-result"
-          :class="part.ok ? 'is-ok' : 'is-error'"
-        >
-          {{ part.result }}
+          <div
+            v-else-if="part.type === 'tool-result'"
+            class="tool-result"
+            :class="part.ok ? 'is-ok' : 'is-error'"
+          >
+            {{ part.result }}
+          </div>
         </div>
       </div>
     </template>
@@ -105,12 +110,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUpdated, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { AiChatMessage, AiMessagePart, AiToolCallPart } from '@shared/types/aiChat'
 import { renderChatMarkdown } from '@/ai/markdown'
-import { extractSvgFence } from '@/ai/tools'
+import { extractDiagramFence } from '@/ai/tools'
+import { isDarkThemeId } from 'common/theme'
 import { useAiChatStore } from '@/store/aiChat'
+import { usePreferencesStore } from '@/store/preferences'
 
 const props = defineProps<{
   message: AiChatMessage
@@ -121,6 +128,7 @@ const { t } = useI18n()
 const aiChat = useAiChatStore()
 
 const copied = ref(false)
+const partsEl = ref<HTMLElement | null>(null)
 // Manual open/closed overrides; the unset default auto-opens the newest
 // thinking section only while its tokens are still streaming in.
 const sectionOverrides = ref<Map<number, boolean>>(new Map())
@@ -131,13 +139,23 @@ const roleLabel = computed(() =>
 
 const textOnly = computed(() =>
   props.message.parts
-    .filter(part => part.type === 'text')
-    .map(part => part.text)
+    .filter((part) => part.type === 'text')
+    .map((part) => part.text)
     .join('\n')
 )
 
-const svgFence = computed(() =>
-  props.message.role === 'assistant' ? extractSvgFence(textOnly.value) : null
+const replyDiagram = computed(() =>
+  props.message.role === 'assistant' ? extractDiagramFence(textOnly.value) : null
+)
+
+const REPLY_DIAGRAM_LABEL_KEYS = {
+  svg: 'aiChat.message.insertSvg',
+  mermaid: 'aiChat.message.insertMermaid',
+  plantuml: 'aiChat.message.insertPlantuml'
+} as const
+
+const replyDiagramLabel = computed(() =>
+  replyDiagram.value ? t(REPLY_DIAGRAM_LABEL_KEYS[replyDiagram.value.lang]) : ''
 )
 
 const renderHtml = (text: string): string => renderChatMarkdown(text)
@@ -159,18 +177,26 @@ const isLast = (index: number): boolean => index === props.message.parts.length 
 const TOOL_LABEL_KEYS: Record<string, string> = {
   update_document: 'aiChat.tools.updateDocument',
   replace_text: 'aiChat.tools.replaceText',
-  insert_svg: 'aiChat.tools.insertSvg'
+  insert_svg: 'aiChat.tools.insertSvg',
+  insert_mermaid: 'aiChat.tools.insertMermaid',
+  insert_plantuml: 'aiChat.tools.insertPlantuml',
+  load_skill: 'aiChat.tools.loadSkill'
 }
 
 const toolLabel = (name: string): string => {
   const key = TOOL_LABEL_KEYS[name]
-  return key ? t(key) : name
+  if (key) return t(key)
+  // MCP tool names are `mcp__<server>__<tool>` (server names never contain `_`).
+  if (name.startsWith('mcp__')) {
+    const rest = name.slice('mcp__'.length)
+    const separator = rest.indexOf('__')
+    if (separator > 0) return `MCP: ${rest.slice(0, separator)}/${rest.slice(separator + 2)}`
+  }
+  return name
 }
 
 const resultFor = (call: AiToolCallPart): AiMessagePart | undefined =>
-  props.message.parts.find(
-    part => part.type === 'tool-result' && part.toolCallId === call.id
-  )
+  props.message.parts.find((part) => part.type === 'tool-result' && part.toolCallId === call.id)
 
 const statusClass = (call: AiToolCallPart): string => {
   const result = resultFor(call)
@@ -204,10 +230,68 @@ const copyText = async (): Promise<void> => {
   }
 }
 
-const insertSvg = (): void => {
-  if (!svgFence.value) return
-  void aiChat.insertSvgFromMessage(svgFence.value)
+const insertReplyDiagram = (): void => {
+  if (!replyDiagram.value) return
+  void aiChat.insertDiagramFromMessage(replyDiagram.value.lang, replyDiagram.value.source)
 }
+
+// --- Inline mermaid preview: replaces ```mermaid code blocks with rendered SVG. ---
+
+let mermaidRenderSeq = 0
+// Lazy-loaded (muya keeps mermaid out of the entry chunk the same way); the
+// promise caches the initialized library.
+let mermaidPromise: Promise<typeof import('mermaid')['default']> | null = null
+
+const loadMermaid = (): Promise<typeof import('mermaid')['default']> => {
+  if (!mermaidPromise) {
+    mermaidPromise = import('mermaid').then(module => {
+      const preferences = usePreferencesStore()
+      module.default.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: isDarkThemeId(preferences.theme) ? 'dark' : 'default'
+      })
+      return module.default
+    })
+  }
+  return mermaidPromise
+}
+
+// `dataset.mermaidState` guards against re-processing and lets invalid
+// (streaming) sources fall back to the plain code block silently.
+const renderMermaidBlocks = async (): Promise<void> => {
+  const container = partsEl.value
+  if (!container || props.streaming) return
+  const blocks = Array.from(container.querySelectorAll<HTMLElement>('pre > code.language-mermaid'))
+  if (blocks.length === 0) return
+  let library: typeof import('mermaid')['default']
+  try {
+    library = await loadMermaid()
+  } catch {
+    return
+  }
+  for (const code of blocks) {
+    const pre = code.parentElement
+    if (!pre || pre.dataset.mermaidState) continue
+    pre.dataset.mermaidState = 'pending'
+    const source = code.textContent ?? ''
+    try {
+      const { svg } = await library.render(`mu-chat-mermaid-${++mermaidRenderSeq}`, source)
+      pre.dataset.mermaidState = 'done'
+      pre.innerHTML = svg
+    } catch {
+      pre.dataset.mermaidState = 'failed'
+    }
+  }
+}
+
+onMounted(() => {
+  void renderMermaidBlocks()
+})
+
+onUpdated(() => {
+  void renderMermaidBlocks()
+})
 </script>
 
 <style scoped>
@@ -338,6 +422,11 @@ const insertSvg = (): void => {
 .text-part :deep(pre code) {
   background: none;
   padding: 0;
+}
+
+.text-part :deep(pre svg) {
+  max-width: 100%;
+  height: auto;
 }
 
 .text-part :deep(ul),

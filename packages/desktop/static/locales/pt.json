@@ -1103,12 +1103,17 @@
       "copied": "Copiado",
       "insertSvg": "Inserir SVG no documento",
       "emptyHint": "Pergunte à IA ou deixe-a editar o documento atual.",
-      "emptyHintSub": "Sem provedor configurado, abra primeiro as configurações do modelo."
+      "emptyHintSub": "Sem provedor configurado, abra primeiro as configurações do modelo.",
+      "insertMermaid": "Inserir Mermaid no documento",
+      "insertPlantuml": "Inserir PlantUML no documento"
     },
     "tools": {
       "updateDocument": "Atualizar documento",
       "replaceText": "Substituir texto",
-      "insertSvg": "Inserir SVG"
+      "insertSvg": "Inserir SVG",
+      "insertMermaid": "Inserir Mermaid",
+      "insertPlantuml": "Inserir PlantUML",
+      "loadSkill": "Carregar habilidade"
     },
     "settings": {
       "title": "Configurações do modelo",
@@ -1140,7 +1145,29 @@
       "testOk": "Conectado ({latency}ms)",
       "defaultValue": "Padrão",
       "saved": "Configurações salvas",
-      "saveFailed": "Falha ao salvar"
+      "saveFailed": "Falha ao salvar",
+      "skills": {
+        "title": "Habilidades",
+        "refresh": "Atualizar",
+        "openFolder": "Abrir pasta",
+        "empty": "Nenhuma habilidade encontrada. Crie <userData>/ai-chat/skills/<name>/SKILL.md e atualize."
+      },
+      "mcp": {
+        "title": "Servidores MCP",
+        "add": "Adicionar servidor",
+        "empty": "Nenhum servidor MCP configurado.",
+        "namePlaceholder": "Sublinhados não são permitidos",
+        "transport": "Transporte",
+        "command": "Comando",
+        "args": "Argumentos",
+        "cwd": "Diretório de trabalho",
+        "url": "URL",
+        "headers": "Cabeçalhos",
+        "tools": "Ferramentas",
+        "test": "Testar conexão",
+        "testOk": "Conectado",
+        "testFailed": "Falha na conexão"
+      }
     }
   }
 }

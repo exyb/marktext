@@ -1112,12 +1112,17 @@
       "copied": "已复制",
       "insertSvg": "插入 SVG 到文档",
       "emptyHint": "向 AI 提问,或让它直接修改当前文档。",
-      "emptyHintSub": "尚未配置服务商时请先进行模型设置。"
+      "emptyHintSub": "尚未配置服务商时请先进行模型设置。",
+      "insertMermaid": "插入 Mermaid 图表到文档",
+      "insertPlantuml": "插入 PlantUML 图表到文档"
     },
     "tools": {
       "updateDocument": "更新文档",
       "replaceText": "替换文本",
-      "insertSvg": "插入 SVG"
+      "insertSvg": "插入 SVG",
+      "insertMermaid": "插入 Mermaid 图",
+      "insertPlantuml": "插入 PlantUML 图",
+      "loadSkill": "加载技能"
     },
     "settings": {
       "title": "模型设置",
@@ -1149,7 +1154,29 @@
       "testOk": "连接成功({latency}ms)",
       "defaultValue": "默认",
       "saved": "设置已保存",
-      "saveFailed": "保存失败"
+      "saveFailed": "保存失败",
+      "skills": {
+        "title": "技能 (Skills)",
+        "refresh": "刷新",
+        "openFolder": "打开目录",
+        "empty": "未找到技能。在 <userData>/ai-chat/skills/<名称>/SKILL.md 创建后刷新。"
+      },
+      "mcp": {
+        "title": "MCP 服务器",
+        "add": "添加服务器",
+        "empty": "尚未配置 MCP 服务器。",
+        "namePlaceholder": "名称不能包含下划线",
+        "transport": "传输方式",
+        "command": "命令",
+        "args": "参数",
+        "cwd": "工作目录",
+        "url": "URL",
+        "headers": "请求头",
+        "tools": "工具",
+        "test": "测试连接",
+        "testOk": "连接成功",
+        "testFailed": "连接失败"
+      }
     }
   }
 }

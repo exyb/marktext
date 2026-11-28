@@ -1102,12 +1102,17 @@
       "copied": "Скопировано",
       "insertSvg": "Вставить SVG в документ",
       "emptyHint": "Спросите ИИ или позвольте ему изменить текущий документ.",
-      "emptyHintSub": "Если поставщик не настроен, сначала откройте настройки модели."
+      "emptyHintSub": "Если поставщик не настроен, сначала откройте настройки модели.",
+      "insertMermaid": "Вставить Mermaid в документ",
+      "insertPlantuml": "Вставить PlantUML в документ"
     },
     "tools": {
       "updateDocument": "Обновить документ",
       "replaceText": "Заменить текст",
-      "insertSvg": "Вставить SVG"
+      "insertSvg": "Вставить SVG",
+      "insertMermaid": "Вставить Mermaid",
+      "insertPlantuml": "Вставить PlantUML",
+      "loadSkill": "Загрузить навык"
     },
     "settings": {
       "title": "Настройки модели",
@@ -1139,7 +1144,29 @@
       "testOk": "Подключено ({latency}ms)",
       "defaultValue": "По умолчанию",
       "saved": "Настройки сохранены",
-      "saveFailed": "Не удалось сохранить"
+      "saveFailed": "Не удалось сохранить",
+      "skills": {
+        "title": "Навыки",
+        "refresh": "Обновить",
+        "openFolder": "Открыть папку",
+        "empty": "Навыки не найдены. Создайте <userData>/ai-chat/skills/<name>/SKILL.md и обновите."
+      },
+      "mcp": {
+        "title": "Серверы MCP",
+        "add": "Добавить сервер",
+        "empty": "Серверы MCP не настроены.",
+        "namePlaceholder": "Подчёркивания недопустимы",
+        "transport": "Транспорт",
+        "command": "Команда",
+        "args": "Аргументы",
+        "cwd": "Рабочая папка",
+        "url": "URL",
+        "headers": "Заголовки",
+        "tools": "Инструменты",
+        "test": "Проверить соединение",
+        "testOk": "Подключено",
+        "testFailed": "Не удалось подключиться"
+      }
     }
   }
 }
