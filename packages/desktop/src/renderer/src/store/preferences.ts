@@ -64,6 +64,7 @@ export interface PreferencesState {
   imagePreferRelativeDirectory: boolean
   imageRelativeDirectoryBase: ImageRelativeDirectoryBase | string
   imageRelativeDirectoryName: string
+  imageAutoDownloadRemote: boolean
   hideLinkPopup: boolean
   autoCheck: boolean
 
@@ -191,9 +192,10 @@ export const usePreferencesStore = defineStore('preferences', {
     textDirection: 'ltr',
     hideQuickInsertHint: false,
     imageInsertAction: 'folder',
-    imagePreferRelativeDirectory: false,
+    imagePreferRelativeDirectory: true,
     imageRelativeDirectoryBase: 'file',
-    imageRelativeDirectoryName: 'assets',
+    imageRelativeDirectoryName: 'index_files',
+    imageAutoDownloadRemote: true,
     hideLinkPopup: false,
     autoCheck: false,
 

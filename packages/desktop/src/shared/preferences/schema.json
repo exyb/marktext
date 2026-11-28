@@ -466,7 +466,7 @@
   "imagePreferRelativeDirectory": {
     "description": "Image--Whether to prefer the relative image directory.",
     "type": "boolean",
-    "default": false
+    "default": true
   },
   "imageRelativeDirectoryBase": {
     "description": "Image--Where relative images are copied.",
@@ -476,7 +476,12 @@
   "imageRelativeDirectoryName": {
     "description": "Image--The relative image folder name.",
     "type": "string",
-    "default": "assets"
+    "default": "index_files"
+  },
+  "imageAutoDownloadRemote": {
+    "description": "Image--Whether to download remote images into the local image folder.",
+    "type": "boolean",
+    "default": true
   },
   "sourceCodeModeEnabled": {
     "description": "View--Whether the source-code mode is enabled by default.--internal",

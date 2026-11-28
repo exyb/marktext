@@ -597,6 +597,8 @@
         "open": "Klasör seç…",
         "showInFolder": "Klasörde Göster",
         "preferRelative": "Göreli klasörü tercih et",
+        "autoDownloadRemote": "Uzak resimleri otomatik indir",
+        "autoDownloadRemoteNotes": "Etkinleştirildiğinde, http(s) uzak resimleri resim klasörüne indirilir ve başvurular yerel yollara yeniden yazılır.",
         "relativeCopyLocation": "Görseli şuna göre kopyala",
         "copyRelativeToFile": "Dosyaya göre",
         "copyRelativeToFolder": "Klasöre göre",
@@ -999,6 +1001,10 @@
       "saveTitle": "Göreli resim klasörünü kullanmak için belgeyi kaydedin",
       "saveMessage": "Belgeyi kaydettiğinizde resim, yapılandırılan göreli klasöre kaydedilir. İptal ederseniz resim, genel resim klasörüne kaydedilir.",
       "failed": "Resim eklenemedi"
+    },
+    "remoteImage": {
+      "title": "Uzak resimleri indir",
+      "partialFailure": "{succeeded} resim indirildi; {failed} başarısız oldu ve uzak bağlantı olarak bırakıldı."
     },
     "export": {
       "error": "Dışa aktarma hatası",

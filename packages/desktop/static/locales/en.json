@@ -607,6 +607,8 @@
         "open": "Choose folder…",
         "showInFolder": "Show in Folder",
         "preferRelative": "Prefer relative directory",
+        "autoDownloadRemote": "Download remote images automatically",
+        "autoDownloadRemoteNotes": "When enabled, remote http(s) images are downloaded into the image folder and the references are rewritten to local paths.",
         "relativeCopyLocation": "Copy image relative to",
         "copyRelativeToFile": "Relative to file",
         "copyRelativeToFolder": "Relative to folder",
@@ -1012,6 +1014,10 @@
       "saveTitle": "Save document to use a relative image directory",
       "saveMessage": "Saving the document will store the image in the configured relative directory. Canceling will store the image in the global image directory.",
       "failed": "Could not insert the image"
+    },
+    "remoteImage": {
+      "title": "Download remote images",
+      "partialFailure": "Downloaded {succeeded} image(s); {failed} failed and kept as remote links."
     },
     "export": {
       "error": "Export error",

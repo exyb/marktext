@@ -597,6 +597,8 @@
         "open": "Map kiezen…",
         "showInFolder": "Tonen in map",
         "preferRelative": "Relatieve map prefereren",
+        "autoDownloadRemote": "Externe afbeeldingen automatisch downloaden",
+        "autoDownloadRemoteNotes": "Indien ingeschakeld worden externe http(s)-afbeeldingen gedownload naar de afbeeldingenmap en worden verwijzingen herschreven naar lokale paden.",
         "relativeCopyLocation": "Afbeelding kopiëren relatief aan",
         "copyRelativeToFile": "Relatief aan bestand",
         "copyRelativeToFolder": "Relatief aan map",
@@ -999,6 +1001,10 @@
       "saveTitle": "Sla het document op om een relatieve afbeeldingenmap te gebruiken",
       "saveMessage": "Als u het document opslaat, wordt de afbeelding in de ingestelde relatieve map opgeslagen. Als u annuleert, wordt de afbeelding in de algemene afbeeldingenmap opgeslagen.",
       "failed": "De afbeelding kon niet worden ingevoegd"
+    },
+    "remoteImage": {
+      "title": "Externe afbeeldingen downloaden",
+      "partialFailure": "{succeeded} afbeelding(en) gedownload; {failed} mislukt en als externe links behouden."
     },
     "export": {
       "error": "Exportfout",

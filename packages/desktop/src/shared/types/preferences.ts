@@ -159,6 +159,7 @@ export interface UserPreferences extends RecoveryPreferences {
   imagePreferRelativeDirectory: boolean
   imageRelativeDirectoryBase: 'file' | 'folder'
   imageRelativeDirectoryName: string
+  imageAutoDownloadRemote: boolean
   sourceCodeModeEnabled: boolean
   openedFilesInSidebar: boolean
   autoRevealInSidebar: boolean

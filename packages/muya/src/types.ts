@@ -110,6 +110,13 @@ export interface IMuyaOptions {
      */
     imageAction?: (state: IImageActionState) => Promise<string>;
     /**
+     * When true, remote http(s) image sources are routed through
+     * `imageAction` too (drag-and-drop of a web image, typing a URL in the
+     * image-edit toolbar) so the embedder can download them locally. Without
+     * it a remote URL is inserted verbatim.
+     */
+    persistRemoteImage?: () => boolean;
+    /**
      * Check whether a local image drop can proceed before changing the document.
      * Return undefined for immediate insertion, or a promise resolving to false
      * to abort. Image persistence still uses imageAction after the check.

@@ -25,6 +25,13 @@
         {{ t('preferences.image.folderSetting.showInFolder') }}
       </el-button>
     </div>
+    <bool
+      id="setting-imageAutoDownloadRemote"
+      :description="preferenceLabel('imageAutoDownloadRemote')"
+      more="https://marktext.me/docs/images"
+      :bool="imageAutoDownloadRemote"
+      :on-change="(value) => onSelectChange('imageAutoDownloadRemote', value)"
+    />
     <compound>
       <template #head>
         <bool
@@ -83,7 +90,8 @@ const {
   imageFolderPath,
   imagePreferRelativeDirectory,
   imageRelativeDirectoryBase,
-  imageRelativeDirectoryName
+  imageRelativeDirectoryName,
+  imageAutoDownloadRemote
 } = storeToRefs(preferenceStore)
 const folderPathPlaceholder = computed<string>(() => preferenceStore.imageFolderPath || '')
 const imageRelativeDirectoryBaseOptions = computed<PrefSelectOption<string>[]>(() => [
@@ -97,7 +105,7 @@ const imageRelativeDirectoryBaseOptions = computed<PrefSelectOption<string>[]>((
   }
 ])
 const relativeDirectoryNamePlaceholder = computed<string>(
-  () => preferenceStore.imageRelativeDirectoryName || 'assets'
+  () => preferenceStore.imageRelativeDirectoryName || 'index_files'
 )
 
 const openImageFolder = (): void => {

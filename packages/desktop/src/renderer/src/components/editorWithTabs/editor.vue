@@ -2,7 +2,13 @@
   <div
     class="editor-wrapper"
     :class="[
-      { typewriter: typewriter, focus: focus, source: sourceCode, 'viewer-open': viewerOpen, 'with-line-numbers': editorLineNumbers }
+      {
+        typewriter: typewriter,
+        focus: focus,
+        source: sourceCode,
+        'viewer-open': viewerOpen,
+        'with-line-numbers': editorLineNumbers
+      }
     ]"
     :dir="textDirection"
   >
@@ -144,8 +150,20 @@ import { SpellcheckerLanguageCommand } from '@/commands'
 import { SpellChecker } from '@/spellchecker'
 import { isMac, animatedScrollTo } from '@/util'
 import { moveImageToFolder, uploadImage } from '@/util/fileSystem'
-import { guessClipboardFilePath, copyImageToClipboard, readImagePng, clipboardImagePath } from '@/util/clipboard'
+import {
+  guessClipboardFilePath,
+  copyImageToClipboard,
+  readImagePng,
+  clipboardImagePath
+} from '@/util/clipboard'
 import { dataURLToFile } from '@/util/dataURLToFile'
+import {
+  applyImageSrcReplacements,
+  collectRemoteImageUrls,
+  downloadAllRemoteImages,
+  downloadRemoteImage,
+  isRemoteImageUrl
+} from '@/util/remoteImage'
 import { getCssForOptions, type PdfCssOptions } from '@/util/pdf'
 import {
   getTocHeadingScrollTop,
@@ -156,10 +174,7 @@ import { findActiveHeadingSlug, type HeadingPosition } from '@/util/findActiveHe
 import { addCommonStyle, setEditorWidth } from '@/util/theme'
 import { isDarkThemeId, resolveMermaidTheme } from 'common/theme'
 import { usePreferencesStore } from '@/store/preferences'
-import {
-  registerDocumentView,
-  pruneSourceHistory
-} from '../../services/documentMode'
+import { registerDocumentView, pruneSourceHistory } from '../../services/documentMode'
 import { popupContextMenu } from '../../contextMenu/popupMenu'
 import { useEditorStore } from '@/store/editor'
 import { useProjectStore } from '@/store/project'
@@ -229,6 +244,7 @@ const {
   imageRelativeDirectoryBase,
   imageRelativeDirectoryName,
   imageFolderPath,
+  imageAutoDownloadRemote,
   theme,
   mermaidLightTheme,
   mermaidDarkTheme,
@@ -261,7 +277,6 @@ const readingSelectionChanged = () => {
   }
 }
 
-
 // Preferences loaded from disk allow arbitrary strings; the engine accepts two themes.
 const toSequenceTheme = (value: string): IMuyaOptions['sequenceTheme'] =>
   value as IMuyaOptions['sequenceTheme']
@@ -275,9 +290,12 @@ const selectionChange = ref<ISelectionChangePayload | null>(null)
 // `shallowRef`: the engine instance is `markRaw`d anyway, and a deep ref
 // would map `Muya` through `UnwrapRef` and lose the class's own type.
 const editor = shallowRef<Muya | null>(null)
-watch(() => commandCenterStore.activeKeybindings, () => {
-  editor.value?.refreshShortcutHints()
-})
+watch(
+  () => commandCenterStore.activeKeybindings,
+  () => {
+    editor.value?.refreshShortcutHints()
+  }
+)
 const isShowClose = ref(false)
 const dialogTableVisible = ref(false)
 const tableChecker = reactive({
@@ -839,9 +857,7 @@ const imageAction = async (
   }
 
   const getResolvedImagePath = (imagePath: string) => {
-    const replacement = isTabSavedOnDisk
-      ? filename.replace(/\.[^/.]+$/, '')
-      : ''
+    const replacement = isTabSavedOnDisk ? filename.replace(/\.[^/.]+$/, '') : ''
     return imagePath.replace(/\${filename}/g, replacement)
   }
 
@@ -851,6 +867,23 @@ const imageAction = async (
     ? window.path.join(relativeBasePath, resolvedImageRelativeDirectoryName)
     : null
   let destImagePath = ''
+  // With the auto-download preference on, network images are pulled into the
+  // local image folder instead of staying remote — deliberately bypassing the
+  // upload branch, since the feature contract is "copy to local".
+  if (typeof image === 'string' && isRemoteImageUrl(image) && imageAutoDownloadRemote.value) {
+    const file = await downloadRemoteImage(image)
+    if (!file) return image
+    if (isTabSavedOnDisk && imagePreferRelativeDirectory.value) {
+      return (await moveImageToFolder(
+        currentPathname,
+        file,
+        resolvedImageRelativeFullDirectoryPath as string,
+        true,
+        currentPathname
+      )) as string
+    }
+    return (await moveImageToFolder(currentPathname, file, resolvedGlobalImageFolderPath)) as string
+  }
   switch (imageInsertAction.value) {
     case 'upload': {
       try {
@@ -898,7 +931,6 @@ const imageAction = async (
       if (typeof image === 'string') {
         destImagePath = image
       } else {
-
         if (isTabSavedOnDisk && imagePreferRelativeDirectory.value) {
           destImagePath = (await moveImageToFolder(
             null as unknown as string,
@@ -1179,8 +1211,7 @@ const updateLineNumbers = () => {
 
   const editorComponent = muya.domNode
   const editorRect = editorComponent.getBoundingClientRect()
-  const serialize = (state: unknown) =>
-    muya.editor.jsonState.getMarkdownFromState(state as never)
+  const serialize = (state: unknown) => muya.editor.jsonState.getMarkdownFromState(state as never)
 
   // Calculate source line number for each top-level block.
   let currentLine = 1
@@ -1201,7 +1232,7 @@ const updateLineNumbers = () => {
 
   const newLineNumbers: Array<{ key: string; number: number; top: number }> = []
 
-  blocks.forEach(block => {
+  blocks.forEach((block) => {
     const dom = block.domNode
     if (dom) {
       const rect = dom.getBoundingClientRect()
@@ -1297,9 +1328,7 @@ const scrollToLineRange = (range: { startLine: number; endLine: number }) => {
       }
     }
     const targetTop =
-      prev === next
-        ? prev.top
-        : lerp(range.startLine, prev.number, next.number, prev.top, next.top)
+      prev === next ? prev.top : lerp(range.startLine, prev.number, next.number, prev.top, next.top)
     el.scrollTop = targetTop
   } else {
     const totalHeight = el.scrollHeight - el.clientHeight
@@ -1312,8 +1341,8 @@ const scrollToLineRange = (range: { startLine: number; endLine: number }) => {
     }>
     if (!blocks.length) return
     let maxLine = 1
-    blocks.forEach(block => {
-      const entry = lineNumbersData.value.find(d => d.key === blockLineNumberKey(block))
+    blocks.forEach((block) => {
+      const entry = lineNumbersData.value.find((d) => d.key === blockLineNumberKey(block))
       if (entry && entry.number > maxLine) maxLine = entry.number
     })
     const ratio = Math.min(range.startLine / Math.max(maxLine, 1), 1)
@@ -1339,7 +1368,14 @@ const setReadOnly = (readOnly: boolean) => {
   }
 }
 
-defineExpose({ silentSetMarkdown, setReadOnly, editor, getVisibleLineRange, scrollToLineRange, scheduleUpdateLineNumbers })
+defineExpose({
+  silentSetMarkdown,
+  setReadOnly,
+  editor,
+  getVisibleLineRange,
+  scrollToLineRange,
+  scheduleUpdateLineNumbers
+})
 
 // Viewport-relative caret position for scrolling outside selection-change events.
 const getCursorY = (): number | null => {
@@ -1440,7 +1476,9 @@ const scrollToCords = (y: number) => {
 const revealAnchor = (container: HTMLElement, top: number) => {
   // A tab's deferred caret/viewport restoration must not cancel its link destination.
   revealingAnchor = true
-  animatedScrollTo(container, top, 300, () => { revealingAnchor = false })
+  animatedScrollTo(container, top, 300, () => {
+    revealingAnchor = false
+  })
 }
 
 const scrollToSearchResult = () => {
@@ -1480,7 +1518,8 @@ const scrollToAnchorElement = (element: unknown) => {
   if (element instanceof Element) {
     editor.value?.revealElement(element)
     const container = getScrollContainer()
-    if (container) revealAnchor(container, container.scrollTop + element.getBoundingClientRect().y - STANDAR_Y)
+    if (container)
+      revealAnchor(container, container.scrollTop + element.getBoundingClientRect().y - STANDAR_Y)
   }
 }
 
@@ -1705,6 +1744,89 @@ interface FileLoadedPayload {
   cursor?: unknown
 }
 
+// Mirrors `imageAction`'s 'folder' branch destination: relative directory
+// (base = file dir or project root) when preferred and the tab is saved on
+// disk, else the global image folder. `${filename}` templates resolve the same
+// way. Kept separate from `imageAction` because the on-open download must not
+// inherit the upload branch.
+const imageDestinationDirFor = (
+  pathname: string,
+  filename: string,
+  isPendingCreation: boolean
+): string => {
+  const savedOnDisk = !!pathname && !isPendingCreation
+  let base: string | null = savedOnDisk ? window.path.dirname(pathname) : null
+  if (savedOnDisk && imageRelativeDirectoryBase.value !== 'file') {
+    const rootPath = projectStore.ROOT_BASE(pathname)
+    if (rootPath && window.fileUtils.isChildOfDirectory(rootPath, pathname)) {
+      base = rootPath
+    }
+  }
+  const withFilename = (value: string) =>
+    value.replace(/\${filename}/g, savedOnDisk ? filename.replace(/\.[^/.]+$/, '') : '')
+  if (savedOnDisk && base && imagePreferRelativeDirectory.value) {
+    return window.path.join(base, withFilename(imageRelativeDirectoryName.value))
+  }
+  return withFilename(imageFolderPath.value)
+}
+
+// On-open hook: pull every inline remote image of the freshly loaded document
+// into the image folder and rewrite the references in one undoable
+// `replaceContent`. Runs fire-and-forget; switching documents mid-flight
+// aborts via the pathname guard. Only the tab state changes — the user still
+// saves explicitly.
+const autoDownloadRemoteImagesInDoc = async (): Promise<void> => {
+  const muya = editor.value
+  const file = currentFile.value
+  if (!muya || !file || !imageAutoDownloadRemote.value) return
+  if (file.readOnly || sourceCode.value) return
+  if (!file.pathname || file.isPendingCreation) return
+  // Captured after the guard: the tab is saved on disk here, and the locals
+  // keep their types across the awaits below.
+  const pathname = file.pathname
+
+  const urls = collectRemoteImageUrls(muya.getMarkdown())
+  if (urls.length === 0) return
+
+  const downloads = await downloadAllRemoteImages(urls)
+  const destDir = imageDestinationDirFor(pathname, file.filename, false)
+  const replacements = new Map<string, string>()
+  let failed = 0
+  for (const [url, image] of downloads) {
+    if (!image) {
+      failed++
+      continue
+    }
+    try {
+      replacements.set(url, await moveImageToFolder(pathname, image, destDir, true, pathname))
+    } catch {
+      failed++
+    }
+  }
+
+  if (replacements.size === 0 && failed === 0) return
+  // The document must still be the scanned one: a tab switch reuses the engine
+  // instance, so comparing paths (not engine identity) is what detects a swap.
+  if (editor.value !== muya || currentFile.value?.pathname !== pathname) return
+
+  if (replacements.size > 0) {
+    muya.replaceContent(
+      applyImageSrcReplacements(muya.getMarkdown(), replacements),
+      muya.getSelectionState()
+    )
+  }
+  if (failed > 0) {
+    notice.notify({
+      title: t('editor.remoteImage.title'),
+      type: replacements.size === 0 ? 'error' : 'warning',
+      message: t('editor.remoteImage.partialFailure', {
+        succeeded: replacements.size,
+        failed
+      })
+    })
+  }
+}
+
 const setMarkdownToEditor = (payload: unknown) => {
   const { id, markdown: newMarkdown, cursor: newCursor } = (payload ?? {}) as FileLoadedPayload
   if (editor.value) {
@@ -1851,6 +1973,11 @@ const handleFileChange = (payload: unknown) => {
   if (typeof newMarkdown === 'string') {
     renderedDocumentId = id ?? currentFile.value?.id ?? null
     renderedMarkdown = newMarkdown
+    // Document swap path (initial load / tab switch / reload / source-mode
+    // handoff) — the only place content actually reaches the engine, since
+    // nothing emits `file-loaded`. The scan is a no-op once every reference is
+    // local, so repeated tab switches do not re-download.
+    void autoDownloadRemoteImagesInDoc()
     documentViewChanged()
   }
 
@@ -1960,6 +2087,7 @@ onMounted(() => {
   Muya.use(ImagePathPicker)
   Muya.use(ImageEditTool, {
     imageAction: muyaImageAction,
+    persistRemoteImage: () => imageAutoDownloadRemote.value,
     imagePathPicker,
     imagePathAutoComplete
   })
@@ -2034,17 +2162,14 @@ onMounted(() => {
     fetchLinkHtml: (url) => window.electron.fetchLinkHtml(url),
     // Clipboard and drag-drop handlers read these callbacks from engine options, separately from ImageEditTool.
     imageAction: muyaImageAction,
+    persistRemoteImage: () => imageAutoDownloadRemote.value,
     beforeImageDrop,
     getPathForFile: (file: File) => window.electron.webUtils.getPathForFile(file)
   }
 
   const darkTheme = isDarkThemeId(theme.value)
   Object.assign(options, {
-    mermaidTheme: resolveMermaidTheme(
-      theme.value,
-      mermaidLightTheme.value,
-      mermaidDarkTheme.value
-    ),
+    mermaidTheme: resolveMermaidTheme(theme.value, mermaidLightTheme.value, mermaidDarkTheme.value),
     vegaTheme: darkTheme ? 'dark' : 'latimes'
   })
 
@@ -2052,6 +2177,10 @@ onMounted(() => {
   const muya = markRaw(new Muya(ele, options))
   muya.init({ focus: editorStore.TAKE_OPEN_INTENT(currentFile.value?.pathname) !== false })
   editor.value = muya
+  // The first tab's content rides in via `props.markdown` (the store's
+  // `file-changed` emit races the bus subscription), so the on-open remote
+  // image download must trigger here as well as in `handleFileChange`.
+  void autoDownloadRemoteImagesInDoc()
 
   // Line numbers resize observer (fork feature)
   lineNumberResizeObserver = new ResizeObserver(() => {
@@ -2129,7 +2258,11 @@ onMounted(() => {
   const container = getScrollContainer()!
   renderedDocumentId = currentFile.value?.id ?? null
   renderedMarkdown = currentFile.value?.markdown ?? ''
-  releaseViewState = registerRenderedViewState({ documentId: () => renderedDocumentId, markdown: () => renderedMarkdown, view: { engine: muya, container, refreshToc: () => editorStore.UPDATE_TOC(muya.getTOC()) } })
+  releaseViewState = registerRenderedViewState({
+    documentId: () => renderedDocumentId,
+    markdown: () => renderedMarkdown,
+    view: { engine: muya, container, refreshToc: () => editorStore.UPDATE_TOC(muya.getTOC()) }
+  })
   muya.on('selection-change', documentViewChanged)
   // muya replaces native text drag with its own gesture; drops outside the
   // editor arrive here and the AI composer decides whether to accept them.
@@ -2327,7 +2460,6 @@ onMounted(() => {
     }
     pushSelectionMenuState(changes)
   })
-
 
   setEditorWidth(editorLineWidth.value)
 })

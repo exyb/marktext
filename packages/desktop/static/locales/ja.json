@@ -598,6 +598,8 @@
         "open": "フォルダーを選択…",
         "showInFolder": "フォルダーの表示",
         "preferRelative": "相対ディレクトリを優先",
+        "autoDownloadRemote": "リモート画像を自動ダウンロード",
+        "autoDownloadRemoteNotes": "有効にすると、http(s) のリモート画像を画像フォルダーにダウンロードし、参照をローカルパスに書き換えます。",
         "relativeCopyLocation": "画像の相対コピー先",
         "copyRelativeToFile": "ファイル基準",
         "copyRelativeToFolder": "フォルダー基準",
@@ -1000,6 +1002,10 @@
       "saveTitle": "相対画像フォルダーを使用するには文書を保存してください",
       "saveMessage": "文書を保存すると、画像は設定された相対フォルダーに保存されます。キャンセルすると、画像はグローバル画像フォルダーに保存されます。",
       "failed": "画像を挿入できませんでした"
+    },
+    "remoteImage": {
+      "title": "リモート画像のダウンロード",
+      "partialFailure": "{succeeded} 枚の画像をダウンロードしました。{failed} 枚は失敗し、リモートリンクのまま保持されています。"
     },
     "export": {
       "error": "エクスポートエラー",

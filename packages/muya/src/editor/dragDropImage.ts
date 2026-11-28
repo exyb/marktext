@@ -183,7 +183,16 @@ function handleWebLinkImage(
         if (!isImage || muya.isReadOnly || !muya.isBlockInDocument(target.anchor))
             return;
 
-        insertImageParagraph(muya, target, imageToMarkdown({ src: url }));
+        // Persist a web image through `imageAction` when the embedder opts in
+        // (download to local assets); otherwise insert the remote URL verbatim.
+        if (!muya.options.imageAction || !muya.options.persistRemoteImage?.()) {
+            insertImageParagraph(muya, target, imageToMarkdown({ src: url }));
+            return;
+        }
+
+        const loadingId = `loading-${getUniqueId()}`;
+        const targetBlock = insertImageParagraph(muya, target, imageToMarkdown({ alt: loadingId, src: url }));
+        void persistDroppedImage(muya, url, '', loadingId, targetBlock);
     })();
 
     return true;

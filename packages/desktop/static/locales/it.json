@@ -597,6 +597,8 @@
         "open": "Scegli cartella…",
         "showInFolder": "Mostra nella cartella",
         "preferRelative": "Preferenza per una destinazione ‘relativa’ delle immagini",
+        "autoDownloadRemote": "Scarica automaticamente le immagini remote",
+        "autoDownloadRemoteNotes": "Se attivato, le immagini remote http(s) vengono scaricate nella cartella immagini e i riferimenti vengono riscritti come percorsi locali.",
         "relativeCopyLocation": "Copia l’immagine relativamente",
         "copyRelativeToFile": "Al file",
         "copyRelativeToFolder": "Alla cartella-principale (root) del progetto",
@@ -999,6 +1001,10 @@
       "saveTitle": "Salva il documento per usare una cartella relativa per le immagini",
       "saveMessage": "Se si salva il documento, l’immagine verrà memorizzata nella cartella relativa configurata. Se si annulla, l’immagine verrà memorizzata nella cartella globale delle immagini.",
       "failed": "Impossibile inserire l’immagine"
+    },
+    "remoteImage": {
+      "title": "Scarica immagini remote",
+      "partialFailure": "{succeeded} immagine/i scaricata/e; {failed} non riuscita/e e mantenuta/e come link remoti."
     },
     "export": {
       "error": "Errore di esportazione",

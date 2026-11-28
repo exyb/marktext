@@ -604,6 +604,8 @@
         "open": "选择文件夹…",
         "showInFolder": "在文件夹中显示",
         "preferRelative": "首选相对目录",
+        "autoDownloadRemote": "自动下载网络图片",
+        "autoDownloadRemoteNotes": "开启后,http(s) 网络图片会下载到图片文件夹,引用自动改写为本地路径。",
         "relativeCopyLocation": "图片相对复制到",
         "copyRelativeToFile": "相对于文件",
         "copyRelativeToFolder": "相对于文件夹",
@@ -1009,6 +1011,10 @@
       "saveTitle": "保存文档以使用相对图片目录",
       "saveMessage": "保存文档后，图片将存入配置的相对目录。取消保存将把图片存入全局图片目录。",
       "failed": "图片插入失败"
+    },
+    "remoteImage": {
+      "title": "下载网络图片",
+      "partialFailure": "已下载 {succeeded} 张图片,{failed} 张失败并保留为远程链接。"
     },
     "insertTable": {
       "title": "插入表格",

@@ -49,6 +49,8 @@ type Options = {
     imagePathAutoComplete?: (src: string) => Promise<IImagePathSuggestion[]>;
     /** Image upload action handler */
     imageAction?: (state: IState) => Promise<string>;
+    /** Route remote http(s) sources through `imageAction` instead of inserting them verbatim. */
+    persistRemoteImage?: () => boolean;
 } & IBaseOptions;
 
 /** Default float options for image edit tool */
@@ -358,8 +360,10 @@ export class ImageEditTool extends BaseFloat {
     /**
      * Replace image asynchronously
      * Handles two scenarios:
-     * 1. Direct replacement: when src is a URL or no imageAction provided
-     * 2. Upload flow: when src is a local path and imageAction is available
+     * 1. Direct replacement: when src is a URL the embedder does not persist,
+     *    or no imageAction provided
+     * 2. Upload flow: when src is a local path and imageAction is available,
+     *    or a remote URL when `persistRemoteImage` opts it in
      * @param param - Image state object
      * @param param.alt - Image alt text
      * @param param.src - Image source (local path or URL)
@@ -372,7 +376,7 @@ export class ImageEditTool extends BaseFloat {
             return;
         }
         // Direct replacement: no upload needed
-        if (!this.options.imageAction || URL_REG.test(src)) {
+        if (!this.options.imageAction || (URL_REG.test(src) && !this.options.persistRemoteImage?.())) {
             this._replaceImageDirect(alt, src, title);
             return;
         }

@@ -598,6 +598,8 @@
         "open": "Ordner auswählen…",
         "showInFolder": "Im Ordner anzeigen",
         "preferRelative": "Relatives Verzeichnis bevorzugen",
+        "autoDownloadRemote": "Remote-Bilder automatisch herunterladen",
+        "autoDownloadRemoteNotes": "Wenn aktiviert, werden Remote-Bilder (http(s)) in den Bildordner heruntergeladen und die Verweise auf lokale Pfade umgeschrieben.",
         "relativeCopyLocation": "Bild relativ kopieren zu",
         "copyRelativeToFile": "Relativ zur Datei",
         "copyRelativeToFolder": "Relativ zum Ordner",
@@ -1000,6 +1002,10 @@
       "saveTitle": "Dokument speichern, um ein relatives Bildverzeichnis zu verwenden",
       "saveMessage": "Wenn Sie das Dokument speichern, wird das Bild im konfigurierten relativen Verzeichnis gespeichert. Wenn Sie abbrechen, wird das Bild im globalen Bildverzeichnis gespeichert.",
       "failed": "Das Bild konnte nicht eingefügt werden"
+    },
+    "remoteImage": {
+      "title": "Remote-Bilder herunterladen",
+      "partialFailure": "{succeeded} Bild(er) heruntergeladen; {failed} fehlgeschlagen und als Remote-Links belassen."
     },
     "export": {
       "error": "Export-Fehler",

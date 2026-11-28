@@ -598,6 +598,8 @@
         "open": "폴더 선택…",
         "showInFolder": "폴더에서 보기",
         "preferRelative": "상대 디렉터리 선호",
+        "autoDownloadRemote": "원격 이미지 자동 다운로드",
+        "autoDownloadRemoteNotes": "활성화하면 http(s) 원격 이미지를 이미지 폴더로 다운로드하고 참조를 로컬 경로로 다시 씁니다.",
         "relativeCopyLocation": "이미지 상대 복사 기준",
         "copyRelativeToFile": "파일 기준",
         "copyRelativeToFolder": "폴더 기준",
@@ -1000,6 +1002,10 @@
       "saveTitle": "상대 이미지 폴더를 사용하려면 문서를 저장하세요",
       "saveMessage": "문서를 저장하면 이미지가 설정된 상대 폴더에 저장됩니다. 취소하면 이미지가 전역 이미지 폴더에 저장됩니다.",
       "failed": "이미지를 삽입할 수 없습니다"
+    },
+    "remoteImage": {
+      "title": "원격 이미지 다운로드",
+      "partialFailure": "{succeeded}개의 이미지를 다운로드했습니다. {failed}개는 실패하여 원격 링크로 유지됩니다."
     },
     "export": {
       "error": "내보내기 오류",

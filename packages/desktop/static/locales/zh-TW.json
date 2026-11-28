@@ -601,6 +601,8 @@
         "open": "選擇資料夾…",
         "showInFolder": "在資料夾中顯示",
         "preferRelative": "偏好相對目錄",
+        "autoDownloadRemote": "自動下載網路圖片",
+        "autoDownloadRemoteNotes": "開啟後,http(s) 網路圖片會下載到圖片資料夾,參照自動改寫為本機路徑。",
         "relativeCopyLocation": "圖片相對複製到",
         "copyRelativeToFile": "相對於檔案",
         "copyRelativeToFolder": "相對於資料夾",
@@ -1003,6 +1005,10 @@
       "saveTitle": "儲存文件以使用相對圖片目錄",
       "saveMessage": "儲存文件後，圖片將存入設定的相對目錄。取消儲存將把圖片存入全域圖片目錄。",
       "failed": "圖片插入失敗"
+    },
+    "remoteImage": {
+      "title": "下載網路圖片",
+      "partialFailure": "已下載 {succeeded} 張圖片,{failed} 張失敗並保留為遠端連結。"
     },
     "export": {
       "error": "匯出錯誤",

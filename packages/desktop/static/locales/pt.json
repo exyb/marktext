@@ -598,6 +598,8 @@
         "open": "Escolher pasta…",
         "showInFolder": "Mostrar na Pasta",
         "preferRelative": "Preferir diretório relativo",
+        "autoDownloadRemote": "Baixar imagens remotas automaticamente",
+        "autoDownloadRemoteNotes": "Quando ativado, imagens remotas http(s) são baixadas para a pasta de imagens e as referências são reescritas como caminhos locais.",
         "relativeCopyLocation": "Copiar imagem relativa a",
         "copyRelativeToFile": "Relativa ao arquivo",
         "copyRelativeToFolder": "Relativa à pasta",
@@ -1000,6 +1002,10 @@
       "saveTitle": "Salve o documento para usar uma pasta relativa de imagens",
       "saveMessage": "Ao salvar o documento, a imagem será armazenada na pasta relativa configurada. Se você cancelar, a imagem será armazenada na pasta global de imagens.",
       "failed": "Não foi possível inserir a imagem"
+    },
+    "remoteImage": {
+      "title": "Baixar imagens remotas",
+      "partialFailure": "{succeeded} imagem(ns) baixada(s); {failed} falharam e foram mantidas como links remotos."
     },
     "export": {
       "error": "Erro de exportação",

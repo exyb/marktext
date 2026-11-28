@@ -598,6 +598,8 @@
         "open": "Choisir un dossier…",
         "showInFolder": "Afficher dans le dossier",
         "preferRelative": "Préférer le répertoire relatif",
+        "autoDownloadRemote": "Télécharger automatiquement les images distantes",
+        "autoDownloadRemoteNotes": "Si activé, les images distantes http(s) sont téléchargées dans le dossier d'images et les références sont réécrites en chemins locaux.",
         "relativeCopyLocation": "Copier l'image relativement à",
         "copyRelativeToFile": "Relative au fichier",
         "copyRelativeToFolder": "Relative au dossier",
@@ -1000,6 +1002,10 @@
       "saveTitle": "Enregistrer le document pour utiliser un dossier relatif pour les images",
       "saveMessage": "Si vous enregistrez le document, l’image sera stockée dans le dossier relatif configuré. Si vous annulez, l’image sera stockée dans le dossier global des images.",
       "failed": "Impossible d’insérer l’image"
+    },
+    "remoteImage": {
+      "title": "Télécharger les images distantes",
+      "partialFailure": "{succeeded} image(s) téléchargée(s) ; {failed} en échec et conservées comme liens distants."
     },
     "export": {
       "error": "Erreur d'exportation",
