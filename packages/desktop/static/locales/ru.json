@@ -126,9 +126,12 @@
       "toggleTabbar": "Показать/скрыть панель вкладок",
       "commandPalette": "Палитра команд",
       "sourceCodeMode": "Режим исходного кода",
+      "sideBySideMode": "Режим «бок о бок»",
+      "sideBySideSourceLeft": "Исходный код слева",
       "typewriterMode": "Режим печатной машинки",
       "focusMode": "Режим фокусировки",
       "toggleTableOfContents": "Показать оглавление",
+      "toggleRightToc": "Показать оглавление справа",
       "reloadImages": "Обновить изображения",
       "showDeveloperTools": "Инструменты разработчика",
       "reloadWindow": "Перезагрузить окно"
@@ -418,7 +421,11 @@
     "title": "Настройки",
     "learnMore": "Подробнее: {name}",
     "search": {
-      "placeholder": "Поиск настроек..."
+      "placeholder": "Поиск настроек...",
+      "items": {
+        "showMinimap": "Показывать миникарту документа справа",
+        "editorLineNumbers": "Показывать номера строк в WYSIWYG-редакторе"
+      }
     },
     "categories": {
       "general": "Общие",
@@ -541,7 +548,8 @@
         "title": "Блок кода",
         "fontSize": "Размер шрифта блоков кода",
         "showLineNumbers": "Показывать номера строк",
-        "removeEmptyLines": "Удалять пустые строки"
+        "removeEmptyLines": "Удалять пустые строки",
+        "autoDetectLanguage": "Определять язык автоматически"
       },
       "writingBehavior": {
         "title": "Настройки написания",
@@ -581,6 +589,8 @@
         "autoCheck": "Связать отметки родительских и дочерних задач",
         "autoNormalizeLineEndings": "Автонормализация концов строк в LF при открытии",
         "wrapCodeBlocks": "Переносить блоки кода",
+        "showMinimap": "Показывать миникарту документа",
+        "editorLineNumbers": "Показывать номера строк",
         "sourceCodeLineNumbers": "Показывать номера строк в режиме исходного кода"
       }
     },
@@ -890,9 +900,12 @@
     "view": {
       "commandPalette": "Палитра команд",
       "sourceCodeMode": "Режим исходного кода",
+      "sideBySideMode": "Режим «бок о бок»",
       "typewriterMode": "Режим печатной машинки",
       "focusMode": "Режим фокусировки",
       "toggleSourceCodeMode": "Режим исходного кода",
+      "toggleSideBySideMode": "Режим «бок о бок»",
+      "toggleSideBySideSourceLeft": "Режим «исходный код слева»",
       "toggleTypewriterMode": "Режим печатной машинки",
       "toggleFocusMode": "Режим фокусировки",
       "toggleSidebar": "Переключить боковую панель",

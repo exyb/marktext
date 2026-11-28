@@ -126,9 +126,12 @@
       "toggleTabbar": "Mostra/nascondi barra delle schede",
       "commandPalette": "Elenco dei comandi",
       "sourceCodeMode": "Modalità codice sorgente",
+      "sideBySideMode": "Modalità affiancata",
+      "sideBySideSourceLeft": "Codice sorgente a sinistra",
       "typewriterMode": "Modalità macchina da scrivere",
       "focusMode": "Modalità focalizzata",
       "toggleTableOfContents": "Mostra/nascondi Sommario",
+      "toggleRightToc": "Mostra/nascondi pannello sommario a destra",
       "reloadImages": "Ricarica immagini",
       "showDeveloperTools": "Mostra strumenti di sviluppo",
       "reloadWindow": "Ricarica finestra"
@@ -418,7 +421,11 @@
     "title": "Preferenze",
     "learnMore": "Scopri di più su: {name}",
     "search": {
-      "placeholder": "Cerca preferenze…"
+      "placeholder": "Cerca preferenze…",
+      "items": {
+        "showMinimap": "Mostra la minimappa del documento sul lato destro",
+        "editorLineNumbers": "Mostra i numeri di linea nell'editor WYSIWYG"
+      }
     },
     "categories": {
       "general": "Generali",
@@ -541,7 +548,8 @@
         "title": "Blocco di codice",
         "fontSize": "Dimensione caratteri dei blocchi di codice",
         "showLineNumbers": "Mostra il numero di linea",
-        "removeEmptyLines": "Rimozione delle linee vuote"
+        "removeEmptyLines": "Rimozione delle linee vuote",
+        "autoDetectLanguage": "Rileva automaticamente il linguaggio"
       },
       "writingBehavior": {
         "title": "Preferenze di scrittura",
@@ -581,6 +589,8 @@
         "autoCheck": "Collega attività principali e secondarie",
         "autoNormalizeLineEndings": "All’apertura converte automaticamente i caratteri di fine riga in LF",
         "wrapCodeBlocks": "Nei blocchi di codice è possibile andare a capo (word wrap)",
+        "showMinimap": "Mostra la minimappa del documento",
+        "editorLineNumbers": "Mostra il numero di linea",
         "sourceCodeLineNumbers": "Mostra i numeri di linea in modalità codice-sorgente"
       }
     },
@@ -890,9 +900,12 @@
     "view": {
       "commandPalette": "Tabella dei comandi",
       "sourceCodeMode": "Modalità codice sorgente",
+      "sideBySideMode": "Modalità affiancata",
       "typewriterMode": "Modalità macchina da scrivere",
       "focusMode": "Modalità focalizzata",
       "toggleSourceCodeMode": "Attiva/disattiva modalità codice sorgente",
+      "toggleSideBySideMode": "Attiva/disattiva modalità affiancata",
+      "toggleSideBySideSourceLeft": "Attiva/disattiva codice sorgente a sinistra",
       "toggleTypewriterMode": "Attiva/disattiva modalità macchina da scrivere",
       "toggleFocusMode": "Attiva/disattiva modalità focalizzata",
       "toggleSidebar": "Attiva/disattiva barra laterale",

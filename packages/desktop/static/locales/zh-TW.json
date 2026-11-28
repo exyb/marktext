@@ -126,9 +126,12 @@
       "toggleTabbar": "切換標籤欄",
       "commandPalette": "命令面板",
       "sourceCodeMode": "原始碼模式",
+      "sideBySideMode": "並排模式",
+      "sideBySideSourceLeft": "原始碼靠左",
       "typewriterMode": "打字機模式",
       "focusMode": "專注模式",
       "toggleTableOfContents": "顯示目錄",
+      "toggleRightToc": "顯示右側目錄面板",
       "reloadImages": "重新載入圖片",
       "showDeveloperTools": "顯示開發者工具",
       "reloadWindow": "重新載入視窗"
@@ -419,7 +422,10 @@
     "learnMore": "了解更多：{name}",
     "search": {
       "placeholder": "搜尋偏好設定…",
-      "items": {}
+      "items": {
+        "showMinimap": "在右側顯示文件縮圖",
+        "editorLineNumbers": "在所見即所得編輯器中顯示行號"
+      }
     },
     "categories": {
       "general": "一般",
@@ -894,9 +900,12 @@
     "view": {
       "commandPalette": "命令面板",
       "sourceCodeMode": "原始碼模式",
+      "sideBySideMode": "並排模式",
       "typewriterMode": "打字機模式",
       "focusMode": "專注模式",
       "toggleSourceCodeMode": "切換原始碼模式",
+      "toggleSideBySideMode": "切換並排模式",
+      "toggleSideBySideSourceLeft": "切換原始碼靠左",
       "toggleTypewriterMode": "切換打字機模式",
       "toggleFocusMode": "切換專注模式",
       "toggleSidebar": "切換側邊欄",

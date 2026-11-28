@@ -126,9 +126,12 @@
       "toggleTabbar": "Tab-Leiste umschalten",
       "commandPalette": "Befehlspalette",
       "sourceCodeMode": "Quellcode-Modus",
+      "sideBySideMode": "Nebeneinander-Modus",
+      "sideBySideSourceLeft": "Quellcode links",
       "typewriterMode": "Schreibmaschinen-Modus",
       "focusMode": "Fokus-Modus",
       "toggleTableOfContents": "Inhaltsverzeichnis anzeigen",
+      "toggleRightToc": "Rechtes Inhaltsverzeichnis umschalten",
       "reloadImages": "Bilder neu laden",
       "showDeveloperTools": "Entwicklertools anzeigen",
       "reloadWindow": "Fenster neu laden"
@@ -419,7 +422,10 @@
     "learnMore": "Mehr erfahren: {name}",
     "search": {
       "placeholder": "In Einstellungen suchen...",
-      "items": {}
+      "items": {
+        "showMinimap": "Dokument-Minimap auf der rechten Seite anzeigen",
+        "editorLineNumbers": "Zeilennummern im WYSIWYG-Editor anzeigen"
+      }
     },
     "categories": {
       "general": "Allgemein",
@@ -542,7 +548,8 @@
         "title": "Code-Block",
         "fontSize": "Schriftgröße für Codeblöcke",
         "showLineNumbers": "Zeilennummern anzeigen",
-        "removeEmptyLines": "Leere Zeilen entfernen"
+        "removeEmptyLines": "Leere Zeilen entfernen",
+        "autoDetectLanguage": "Sprache automatisch erkennen"
       },
       "writingBehavior": {
         "title": "Schreibeinstellungen",
@@ -582,6 +589,8 @@
         "autoCheck": "Über- und Unteraufgaben gemeinsam markieren",
         "autoNormalizeLineEndings": "Zeilenenden beim Öffnen automatisch auf LF normalisieren",
         "wrapCodeBlocks": "Code-Blöcke umbrechen",
+        "showMinimap": "Dokument-Minimap anzeigen",
+        "editorLineNumbers": "Zeilennummern anzeigen",
         "sourceCodeLineNumbers": "Zeilennummern im Quellcode-Modus anzeigen"
       }
     },
@@ -891,9 +900,12 @@
     "view": {
       "commandPalette": "Befehlspalette",
       "sourceCodeMode": "Quellcode-Modus",
+      "sideBySideMode": "Nebeneinander-Modus",
       "typewriterMode": "Schreibmaschinen-Modus",
       "focusMode": "Fokus-Modus",
       "toggleSourceCodeMode": "Quellcode-Modus umschalten",
+      "toggleSideBySideMode": "Nebeneinander-Modus umschalten",
+      "toggleSideBySideSourceLeft": "Quellcode links umschalten",
       "toggleTypewriterMode": "Schreibmaschinen-Modus umschalten",
       "toggleFocusMode": "Fokus-Modus umschalten",
       "toggleSidebar": "Seitenleiste umschalten",

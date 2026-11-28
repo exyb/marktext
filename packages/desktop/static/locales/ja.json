@@ -126,9 +126,12 @@
       "toggleTabbar": "タブバーの切り替え",
       "commandPalette": "コマンドパレット",
       "sourceCodeMode": "ソースコードモード",
+      "sideBySideMode": "サイドバイサイドモード",
+      "sideBySideSourceLeft": "ソースコードを左側に表示",
       "typewriterMode": "タイプライターモード",
       "focusMode": "フォーカスモード",
       "toggleTableOfContents": "目次を表示",
+      "toggleRightToc": "右側の目次パネルを切り替え",
       "reloadImages": "画像の再読み込み",
       "showDeveloperTools": "開発者ツールの表示",
       "reloadWindow": "ウィンドウの再読み込み"
@@ -419,7 +422,10 @@
     "learnMore": "{name} の詳細",
     "search": {
       "placeholder": "設定の検索...",
-      "items": {}
+      "items": {
+        "showMinimap": "ドキュメントのミニマップを右側に表示",
+        "editorLineNumbers": "WYSIWYG エディターで行番号を表示"
+      }
     },
     "categories": {
       "general": "一般",
@@ -542,7 +548,8 @@
         "title": "コードブロック",
         "fontSize": "コードブロックのフォントサイズ",
         "showLineNumbers": "行番号を表示",
-        "removeEmptyLines": "空行を削除"
+        "removeEmptyLines": "空行を削除",
+        "autoDetectLanguage": "言語を自動検出"
       },
       "writingBehavior": {
         "title": "執筆設定",
@@ -582,6 +589,8 @@
         "autoCheck": "親子タスクのチェックを連動",
         "autoNormalizeLineEndings": "開くときに改行コードを自動的に LF へ統一",
         "wrapCodeBlocks": "コードブロックを折り返し",
+        "showMinimap": "ドキュメントのミニマップを表示",
+        "editorLineNumbers": "行番号を表示",
         "sourceCodeLineNumbers": "ソースコードモードで行番号を表示"
       }
     },
@@ -891,9 +900,12 @@
     "view": {
       "commandPalette": "コマンドパレット",
       "sourceCodeMode": "ソースコードモード",
+      "sideBySideMode": "サイドバイサイドモード",
       "typewriterMode": "タイプライターモード",
       "focusMode": "フォーカスモード",
       "toggleSourceCodeMode": "ソースコードモードの切り替え",
+      "toggleSideBySideMode": "サイドバイサイドモードの切り替え",
+      "toggleSideBySideSourceLeft": "ソースコードを左側に切り替え",
       "toggleTypewriterMode": "タイプライターモードの切り替え",
       "toggleFocusMode": "フォーカスモードの切り替え",
       "toggleSidebar": "サイドバーの切り替え",

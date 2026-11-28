@@ -126,9 +126,12 @@
       "toggleTabbar": "Basculer la barre d'onglets",
       "commandPalette": "Palette de commandes",
       "sourceCodeMode": "Mode code source",
+      "sideBySideMode": "Mode côte à côte",
+      "sideBySideSourceLeft": "Code source à gauche",
       "typewriterMode": "Mode machine à écrire",
       "focusMode": "Mode focus",
       "toggleTableOfContents": "Afficher la table des matières",
+      "toggleRightToc": "Basculer le panneau de table des matières à droite",
       "reloadImages": "Recharger les images",
       "showDeveloperTools": "Afficher les outils de développement",
       "reloadWindow": "Recharger la fenêtre"
@@ -419,7 +422,10 @@
     "learnMore": "En savoir plus sur {name}",
     "search": {
       "placeholder": "Rechercher dans les préférences...",
-      "items": {}
+      "items": {
+        "showMinimap": "Afficher la minimap du document sur le côté droit",
+        "editorLineNumbers": "Afficher les numéros de ligne dans l'éditeur WYSIWYG"
+      }
     },
     "categories": {
       "general": "Général",
@@ -542,7 +548,8 @@
         "title": "Bloc de code",
         "fontSize": "Taille de police des blocs de code",
         "showLineNumbers": "Afficher les numéros de ligne",
-        "removeEmptyLines": "Supprimer les lignes vides"
+        "removeEmptyLines": "Supprimer les lignes vides",
+        "autoDetectLanguage": "Détection automatique du langage"
       },
       "writingBehavior": {
         "title": "Préférences de rédaction",
@@ -582,6 +589,8 @@
         "autoCheck": "Lier les tâches parentes et leurs sous-tâches",
         "autoNormalizeLineEndings": "Normaliser automatiquement les fins de ligne en LF à l'ouverture",
         "wrapCodeBlocks": "Retour à la ligne des blocs de code",
+        "showMinimap": "Afficher la minimap du document",
+        "editorLineNumbers": "Afficher les numéros de ligne",
         "sourceCodeLineNumbers": "Afficher les numéros de ligne en mode code source"
       }
     },
@@ -891,9 +900,12 @@
     "view": {
       "commandPalette": "Palette de commandes",
       "sourceCodeMode": "Mode code source",
+      "sideBySideMode": "Mode côte à côte",
       "typewriterMode": "Mode machine à écrire",
       "focusMode": "Mode focus",
       "toggleSourceCodeMode": "Basculer le mode code source",
+      "toggleSideBySideMode": "Basculer le mode côte à côte",
+      "toggleSideBySideSourceLeft": "Basculer le code source à gauche",
       "toggleTypewriterMode": "Basculer le mode machine à écrire",
       "toggleFocusMode": "Basculer le mode focus",
       "toggleSidebar": "Basculer la barre latérale",

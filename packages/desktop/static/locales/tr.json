@@ -126,9 +126,12 @@
       "toggleTabbar": "Sekme Çubuğunu Aç/Kapat",
       "commandPalette": "Komut Paleti",
       "sourceCodeMode": "Kaynak Kod Modu",
+      "sideBySideMode": "Yan Yana Modu",
+      "sideBySideSourceLeft": "Kaynak Kodu Solda",
       "typewriterMode": "Daktilo Modu",
       "focusMode": "Odak Modu",
       "toggleTableOfContents": "İçindekileri göster",
+      "toggleRightToc": "Sağ içindekiler panelini aç/kapat",
       "reloadImages": "Görselleri Yeniden Yükle",
       "showDeveloperTools": "Geliştirici Araçlarını Göster",
       "reloadWindow": "Pencereyi Yeniden Yükle"
@@ -418,7 +421,11 @@
     "title": "Tercihler",
     "learnMore": "Daha fazla bilgi: {name}",
     "search": {
-      "placeholder": "Tercihlerde ara..."
+      "placeholder": "Tercihlerde ara...",
+      "items": {
+        "showMinimap": "Belge mini haritasını sağ tarafta göster",
+        "editorLineNumbers": "WYSIWYG düzenleyicide satır numaralarını göster"
+      }
     },
     "categories": {
       "general": "Genel",
@@ -541,7 +548,8 @@
         "title": "Kod Bloğu",
         "fontSize": "Kod bloğu yazı tipi boyutu",
         "showLineNumbers": "Satır numaralarını göster",
-        "removeEmptyLines": "Boş satırları kaldır"
+        "removeEmptyLines": "Boş satırları kaldır",
+        "autoDetectLanguage": "Dili otomatik algıla"
       },
       "writingBehavior": {
         "title": "Yazım tercihleri",
@@ -581,6 +589,8 @@
         "autoCheck": "Üst ve alt görevlerin işaretlerini bağla",
         "autoNormalizeLineEndings": "Açılışta satır sonlarını LF'ye otomatik normalleştir",
         "wrapCodeBlocks": "Kod bloklarını kaydır",
+        "showMinimap": "Belge mini haritasını göster",
+        "editorLineNumbers": "Satır numaralarını göster",
         "sourceCodeLineNumbers": "Kaynak kod modunda satır numaralarını göster"
       }
     },
@@ -890,9 +900,12 @@
     "view": {
       "commandPalette": "Komut Paleti",
       "sourceCodeMode": "Kaynak Kod Modu",
+      "sideBySideMode": "Yan Yana Modu",
       "typewriterMode": "Daktilo Modu",
       "focusMode": "Odak Modu",
       "toggleSourceCodeMode": "Kaynak Kod Modunu Aç/Kapat",
+      "toggleSideBySideMode": "Yan Yana Modunu Aç/Kapat",
+      "toggleSideBySideSourceLeft": "Kaynak Kodu Solda Aç/Kapat",
       "toggleTypewriterMode": "Daktilo Modunu Aç/Kapat",
       "toggleFocusMode": "Odak Modunu Aç/Kapat",
       "toggleSidebar": "Kenar Çubuğunu Aç/Kapat",

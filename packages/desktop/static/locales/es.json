@@ -126,9 +126,12 @@
       "toggleTabbar": "Alternar Barra de Pestañas",
       "commandPalette": "Paleta de Comandos",
       "sourceCodeMode": "Modo Código Fuente",
+      "sideBySideMode": "Modo Lado a Lado",
+      "sideBySideSourceLeft": "Código Fuente a la Izquierda",
       "typewriterMode": "Modo Máquina de Escribir",
       "focusMode": "Modo Enfoque",
       "toggleTableOfContents": "Mostrar tabla de contenido",
+      "toggleRightToc": "Alternar panel de tabla de contenido derecho",
       "reloadImages": "Recargar Imágenes",
       "showDeveloperTools": "Mostrar Herramientas de Desarrollador",
       "reloadWindow": "Recargar Ventana"
@@ -419,7 +422,10 @@
     "learnMore": "Más información sobre {name}",
     "search": {
       "placeholder": "Buscar preferencias...",
-      "items": {}
+      "items": {
+        "showMinimap": "Mostrar el minimapa del documento en el lado derecho",
+        "editorLineNumbers": "Mostrar números de línea en el editor WYSIWYG"
+      }
     },
     "categories": {
       "general": "General",
@@ -542,7 +548,8 @@
         "title": "Bloque de Código",
         "fontSize": "Tamaño de fuente de los bloques de código",
         "showLineNumbers": "Mostrar números de línea",
-        "removeEmptyLines": "Eliminar líneas vacías"
+        "removeEmptyLines": "Eliminar líneas vacías",
+        "autoDetectLanguage": "Detectar idioma automáticamente"
       },
       "writingBehavior": {
         "title": "Preferencias de escritura",
@@ -582,6 +589,8 @@
         "autoCheck": "Vincular tareas principales y subtareas",
         "autoNormalizeLineEndings": "Normalizar automáticamente los finales de línea a LF al abrir",
         "wrapCodeBlocks": "Ajustar bloques de código",
+        "showMinimap": "Mostrar minimapa del documento",
+        "editorLineNumbers": "Mostrar números de línea",
         "sourceCodeLineNumbers": "Mostrar números de línea en el modo código fuente"
       }
     },
@@ -891,9 +900,12 @@
     "view": {
       "commandPalette": "Paleta de Comandos",
       "sourceCodeMode": "Modo Código Fuente",
+      "sideBySideMode": "Modo Lado a Lado",
       "typewriterMode": "Modo Máquina de Escribir",
       "focusMode": "Modo Enfoque",
       "toggleSourceCodeMode": "Alternar Modo Código Fuente",
+      "toggleSideBySideMode": "Alternar Modo Lado a Lado",
+      "toggleSideBySideSourceLeft": "Alternar Código Fuente a la Izquierda",
       "toggleTypewriterMode": "Alternar Modo Máquina de Escribir",
       "toggleFocusMode": "Alternar Modo Enfoque",
       "toggleSidebar": "Alternar Barra Lateral",

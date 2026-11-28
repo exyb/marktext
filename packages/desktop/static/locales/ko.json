@@ -126,9 +126,12 @@
       "toggleTabbar": "탭바 토글",
       "commandPalette": "명령 팔레트",
       "sourceCodeMode": "소스 코드 모드",
+      "sideBySideMode": "나란히 보기 모드",
+      "sideBySideSourceLeft": "소스 코드 왼쪽 배치",
       "typewriterMode": "타자기 모드",
       "focusMode": "집중 모드",
       "toggleTableOfContents": "목차 표시",
+      "toggleRightToc": "오른쪽 목차 패널 토글",
       "reloadImages": "이미지 새로고침",
       "showDeveloperTools": "개발자 도구 보기",
       "reloadWindow": "창 새로고침"
@@ -419,7 +422,10 @@
     "learnMore": "{name} 자세히 알아보기",
     "search": {
       "placeholder": "환경설정 검색...",
-      "items": {}
+      "items": {
+        "showMinimap": "문서 미니맵을 오른쪽에 표시",
+        "editorLineNumbers": "WYSIWYG 편집기에서 줄 번호 표시"
+      }
     },
     "categories": {
       "general": "일반",
@@ -542,7 +548,8 @@
         "title": "코드 블록",
         "fontSize": "코드 블록 글꼴 크기",
         "showLineNumbers": "줄 번호 보기",
-        "removeEmptyLines": "빈 줄 제거"
+        "removeEmptyLines": "빈 줄 제거",
+        "autoDetectLanguage": "언어 자동 감지"
       },
       "writingBehavior": {
         "title": "작성 환경설정",
@@ -582,6 +589,8 @@
         "autoCheck": "상위·하위 작업 체크 연동",
         "autoNormalizeLineEndings": "열 때 줄 바꿈을 자동으로 LF로 정규화",
         "wrapCodeBlocks": "코드 블록 줄바꿈",
+        "showMinimap": "문서 미니맵 보기",
+        "editorLineNumbers": "줄 번호 보기",
         "sourceCodeLineNumbers": "소스 코드 모드에서 줄 번호 표시"
       }
     },
@@ -891,9 +900,12 @@
     "view": {
       "commandPalette": "명령 팔레트",
       "sourceCodeMode": "소스 코드 모드",
+      "sideBySideMode": "나란히 보기 모드",
       "typewriterMode": "타자기 모드",
       "focusMode": "집중 모드",
       "toggleSourceCodeMode": "소스 코드 모드 토글",
+      "toggleSideBySideMode": "나란히 보기 모드 토글",
+      "toggleSideBySideSourceLeft": "소스 코드 왼쪽 배치 토글",
       "toggleTypewriterMode": "타자기 모드 토글",
       "toggleFocusMode": "집중 모드 토글",
       "toggleSidebar": "사이드바 토글",

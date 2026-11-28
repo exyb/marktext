@@ -126,9 +126,12 @@
       "toggleTabbar": "Alternar Barra de Abas",
       "commandPalette": "Paleta de Comandos",
       "sourceCodeMode": "Modo Código Fonte",
+      "sideBySideMode": "Modo Lado a Lado",
+      "sideBySideSourceLeft": "Código Fonte à Esquerda",
       "typewriterMode": "Modo Máquina de Escrever",
       "focusMode": "Modo Foco",
       "toggleTableOfContents": "Mostrar sumário",
+      "toggleRightToc": "Alternar painel de sumário à direita",
       "reloadImages": "Recarregar Imagens",
       "showDeveloperTools": "Mostrar Ferramentas de Desenvolvedor",
       "reloadWindow": "Recarregar Janela"
@@ -419,7 +422,10 @@
     "learnMore": "Saiba mais sobre {name}",
     "search": {
       "placeholder": "Pesquisar preferências...",
-      "items": {}
+      "items": {
+        "showMinimap": "Mostrar o minimapa do documento no lado direito",
+        "editorLineNumbers": "Mostrar números de linha no editor WYSIWYG"
+      }
     },
     "categories": {
       "general": "Geral",
@@ -542,7 +548,8 @@
         "title": "Bloco de Código",
         "fontSize": "Tamanho da fonte dos blocos de código",
         "showLineNumbers": "Mostrar números de linha",
-        "removeEmptyLines": "Remover linhas vazias"
+        "removeEmptyLines": "Remover linhas vazias",
+        "autoDetectLanguage": "Detectar linguagem automaticamente"
       },
       "writingBehavior": {
         "title": "Preferências de escrita",
@@ -582,6 +589,8 @@
         "autoCheck": "Vincular tarefas principais e subtarefas",
         "autoNormalizeLineEndings": "Normalizar automaticamente finais de linha para LF ao abrir",
         "wrapCodeBlocks": "Quebrar blocos de código",
+        "showMinimap": "Mostrar minimapa do documento",
+        "editorLineNumbers": "Mostrar números de linha",
         "sourceCodeLineNumbers": "Mostrar números de linha no modo código fonte"
       }
     },
@@ -891,9 +900,12 @@
     "view": {
       "commandPalette": "Paleta de Comandos",
       "sourceCodeMode": "Modo Código Fonte",
+      "sideBySideMode": "Modo Lado a Lado",
       "typewriterMode": "Modo Máquina de Escrever",
       "focusMode": "Modo Foco",
       "toggleSourceCodeMode": "Alternar Modo Código Fonte",
+      "toggleSideBySideMode": "Alternar Modo Lado a Lado",
+      "toggleSideBySideSourceLeft": "Alternar Código Fonte à Esquerda",
       "toggleTypewriterMode": "Alternar Modo Máquina de Escrever",
       "toggleFocusMode": "Alternar Modo Foco",
       "toggleSidebar": "Alternar Barra Lateral",

@@ -422,7 +422,10 @@
     "learnMore": "了解更多：{name}",
     "search": {
       "placeholder": "搜索偏好设置…",
-      "items": {}
+      "items": {
+        "showMinimap": "在右侧显示文档缩略图",
+        "editorLineNumbers": "在所见即所得编辑器中显示行号"
+      }
     },
     "categories": {
       "general": "通用",

@@ -126,9 +126,12 @@
       "toggleTabbar": "Tabbalk in-/uitschakelen",
       "commandPalette": "Opdrachtpalet",
       "sourceCodeMode": "Broncodeweergave",
+      "sideBySideMode": "Naast elkaar weergave",
+      "sideBySideSourceLeft": "Broncode links",
       "typewriterMode": "Typemachinestand",
       "focusMode": "Focusstand",
       "toggleTableOfContents": "Inhoudsopgave tonen",
+      "toggleRightToc": "Inhoudsopgave rechts in-/uitschakelen",
       "reloadImages": "Afbeeldingen herladen",
       "showDeveloperTools": "Ontwikkelaarshulpmiddelen tonen",
       "reloadWindow": "Venster herladen"
@@ -418,7 +421,11 @@
     "title": "Voorkeuren",
     "learnMore": "Meer informatie over {name}",
     "search": {
-      "placeholder": "Voorkeuren zoeken..."
+      "placeholder": "Voorkeuren zoeken...",
+      "items": {
+        "showMinimap": "Documentminimap aan de rechterkant tonen",
+        "editorLineNumbers": "Regelnummers tonen in de WYSIWYG-editor"
+      }
     },
     "categories": {
       "general": "Algemeen",
@@ -541,7 +548,8 @@
         "title": "Codeblok",
         "fontSize": "Lettergrootte van codeblokken",
         "showLineNumbers": "Regelnummers tonen",
-        "removeEmptyLines": "Lege regels verwijderen"
+        "removeEmptyLines": "Lege regels verwijderen",
+        "autoDetectLanguage": "Taal automatisch detecteren"
       },
       "writingBehavior": {
         "title": "Schrijfvoorkeuren",
@@ -581,6 +589,8 @@
         "autoCheck": "Bovenliggende taken en subtaken koppelen",
         "autoNormalizeLineEndings": "Regeleindes automatisch normaliseren naar LF bij openen",
         "wrapCodeBlocks": "Codeblokken terugloopbaar",
+        "showMinimap": "Documentminimap tonen",
+        "editorLineNumbers": "Regelnummers tonen",
         "sourceCodeLineNumbers": "Regelnummers tonen in broncodeweergave"
       }
     },
@@ -890,9 +900,12 @@
     "view": {
       "commandPalette": "Opdrachtpalet",
       "sourceCodeMode": "Broncodeweergave",
+      "sideBySideMode": "Naast elkaar weergave",
       "typewriterMode": "Typemachinestand",
       "focusMode": "Focusstand",
       "toggleSourceCodeMode": "Broncodeweergave in-/uitschakelen",
+      "toggleSideBySideMode": "Naast elkaar weergave in-/uitschakelen",
+      "toggleSideBySideSourceLeft": "Broncode links in-/uitschakelen",
       "toggleTypewriterMode": "Typemachinestand in-/uitschakelen",
       "toggleFocusMode": "Focusstand in-/uitschakelen",
       "toggleSidebar": "Zijbalk in-/uitschakelen",
