@@ -89,6 +89,8 @@ const keybindings: Map<string, string> = new Map([
   ['view.read-only-mode', 'Ctrl+Alt+R'],
   ['view.command-palette', 'Ctrl+Shift+P'],
   ['view.source-code-mode', 'Ctrl+E'],
+  ['view.side-by-side-mode', ''],
+  ['view.toggle-side-by-side-source-left', ''],
   ['view.typewriter-mode', 'Ctrl+Shift+G'],
   ['view.focus-mode', 'Ctrl+Shift+J'],
   ['view.toggle-sidebar', 'Ctrl+J'],
