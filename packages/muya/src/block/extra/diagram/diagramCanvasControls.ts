@@ -166,6 +166,10 @@ export const attachDiagramCanvasControls = (
         }
     }
 
+    // Assigned when the minimap below is created (skipped when the diagram
+    // has no measurable size). The transform updates the minimap viewport.
+    let updateMinimapViewport: (() => void) | null = null;
+
     let rafId: number | null = null;
     const updateTransform = () => {
         if (rafId) cancelAnimationFrame(rafId);
@@ -182,6 +186,7 @@ export const attachDiagramCanvasControls = (
                 delete container.dataset.diagramTransform;
             }
             rafId = null;
+            updateMinimapViewport?.();
         });
     };
 
@@ -209,6 +214,135 @@ export const attachDiagramCanvasControls = (
     controls.querySelector('.mu-diagram-zoom-in')!.addEventListener('click', onZoomIn);
     controls.querySelector('.mu-diagram-zoom-out')!.addEventListener('click', onZoomOut);
     controls.querySelector('.mu-diagram-zoom-reset')!.addEventListener('click', onZoomReset);
+
+    // Minimap ------------------------------------------------------------------
+    // A scaled-down copy of the whole diagram with a viewport rectangle, so
+    // the user can see (and jump to) the current pan/zoom position.
+    const MINIMAP_MAX_WIDTH = 150;
+    const MINIMAP_MAX_HEIGHT = 100;
+
+    let naturalSize: { width: number; height: number };
+    if (scalableElement instanceof SVGElement) {
+        naturalSize = measureMermaidSvg(container);
+    }
+    else {
+        naturalSize = {
+            width: (scalableElement as HTMLElement).offsetWidth,
+            height: (scalableElement as HTMLElement).offsetHeight,
+        };
+    }
+
+    if (naturalSize.width > 0 && naturalSize.height > 0) {
+        const miniScale = Math.min(
+            MINIMAP_MAX_WIDTH / naturalSize.width,
+            MINIMAP_MAX_HEIGHT / naturalSize.height,
+            1,
+        );
+
+        const minimap = document.createElement('div');
+        minimap.className = 'mu-diagram-minimap';
+
+        const minimapContent = document.createElement('div');
+        minimapContent.className = 'mu-diagram-minimap-content';
+        minimapContent.style.width = `${naturalSize.width * miniScale}px`;
+        minimapContent.style.height = `${naturalSize.height * miniScale}px`;
+
+        const clone = scalableElement.cloneNode(true) as SVGElement | HTMLElement;
+        clone.style.position = 'static';
+        clone.style.margin = '0';
+        clone.style.maxWidth = 'none';
+        clone.style.width = `${naturalSize.width}px`;
+        clone.style.height = `${naturalSize.height}px`;
+        clone.style.transform = `scale(${miniScale})`;
+        clone.style.transformOrigin = 'top left';
+        // Inline instead of CSS: specificity rules in blockSyntax.css would
+        // fight the descendant selectors used for the live preview.
+        clone.style.display = 'block';
+        clone.style.pointerEvents = 'none';
+        if (clone instanceof SVGElement) {
+            clone.setAttribute('width', String(naturalSize.width));
+            clone.setAttribute('height', String(naturalSize.height));
+        }
+        minimapContent.appendChild(clone);
+        minimap.appendChild(minimapContent);
+
+        const minimapViewport = document.createElement('div');
+        minimapViewport.className = 'mu-diagram-minimap-viewport';
+        minimap.appendChild(minimapViewport);
+        container.appendChild(minimap);
+
+        // Map a diagram-coordinate rect to minimap pixels.
+        const viewportRect = () => {
+            const viewLeft = -translateX / scale;
+            const viewTop = -translateY / scale;
+            const viewWidth = container.clientWidth / scale;
+            const viewHeight = container.clientHeight / scale;
+            const left = Math.max(0, Math.min(viewLeft, naturalSize.width)) * miniScale;
+            const top = Math.max(0, Math.min(viewTop, naturalSize.height)) * miniScale;
+            const right = Math.max(0, Math.min(viewLeft + viewWidth, naturalSize.width)) * miniScale;
+            const bottom = Math.max(0, Math.min(viewTop + viewHeight, naturalSize.height)) * miniScale;
+            return { left, top, right, bottom };
+        };
+
+        const updateMinimap = () => {
+            const { left, top, right, bottom } = viewportRect();
+            minimapViewport.style.left = `${left}px`;
+            minimapViewport.style.top = `${top}px`;
+            minimapViewport.style.width = `${Math.max(0, right - left)}px`;
+            minimapViewport.style.height = `${Math.max(0, bottom - top)}px`;
+
+            // Hide the minimap while the whole diagram is visible with no
+            // pan/zoom applied — there is nothing to navigate.
+            const fullyVisible
+                = -translateX / scale <= 0
+                && -translateY / scale <= 0
+                && (-translateX + container.clientWidth) / scale >= naturalSize.width
+                && (-translateY + container.clientHeight) / scale >= naturalSize.height;
+            minimap.style.display = fullyVisible ? 'none' : 'block';
+        };
+        updateMinimapViewport = updateMinimap;
+
+        // Keep the viewport rect in sync when the canvas is resized
+        // (corner drag, editor layout).
+        const resizeObserver = new ResizeObserver(() => updateMinimap());
+        resizeObserver.observe(container);
+        cleanups.push(() => resizeObserver.disconnect());
+        updateMinimap();
+
+        // Click / drag on the minimap pans the canvas so the pointed diagram
+        // position is centered in the viewport.
+        const onMinimapMouseDown = (event: MouseEvent) => {
+            if (event.button !== 0) return;
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+
+            const panTo = (moveEvent: MouseEvent) => {
+                const rect = minimapContent.getBoundingClientRect();
+                const diagramX = (moveEvent.clientX - rect.left) / miniScale;
+                const diagramY = (moveEvent.clientY - rect.top) / miniScale;
+                translateX = container.clientWidth / 2 - diagramX * scale;
+                translateY = container.clientHeight / 2 - diagramY * scale;
+                updateTransform();
+            };
+            panTo(event);
+
+            const onMove = (moveEvent: MouseEvent) => panTo(moveEvent);
+            const onUp = () => {
+                document.removeEventListener('mousemove', onMove);
+                document.removeEventListener('mouseup', onUp);
+            };
+            document.addEventListener('mousemove', onMove);
+            document.addEventListener('mouseup', onUp);
+        };
+        minimap.addEventListener('mousedown', onMinimapMouseDown);
+        cleanups.push(() => minimap.removeEventListener('mousedown', onMinimapMouseDown));
+
+        // Keep preview clicks (e.g. the read-only diagram viewer) away.
+        const onMinimapClick = (event: Event) => event.stopPropagation();
+        minimap.addEventListener('click', onMinimapClick);
+        cleanups.push(() => minimap.removeEventListener('click', onMinimapClick));
+    }
 
     // Mouse wheel zooming ------------------------------------------------------
     const onWheel = (event: WheelEvent) => {

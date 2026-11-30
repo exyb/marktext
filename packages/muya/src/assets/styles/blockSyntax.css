@@ -1398,3 +1398,53 @@ figure.mu-diagram-block div.mu-diagram-preview.mermaid.diagram-focused .mu-diagr
     right: 0;
     bottom: 0;
 }
+
+/* Minimap: a scaled-down view of the whole diagram with the visible viewport
+   outlined, shown on hover or while panned/zoomed (`.diagram-focused`).
+   Display itself is toggled inline (`display: none`) when the whole diagram
+   fits the canvas and no transform is applied. */
+figure.mu-diagram-block div.mu-diagram-preview .mu-diagram-minimap {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 102;
+
+    box-sizing: border-box;
+    padding: 4px;
+
+    background: var(--float-bg-color);
+    border: 1px solid var(--float-border-color);
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+    cursor: crosshair;
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+
+    pointer-events: auto;
+    user-select: none;
+}
+
+figure.mu-diagram-block div.mu-diagram-preview:hover .mu-diagram-minimap,
+figure.mu-diagram-block div.mu-diagram-preview.diagram-focused .mu-diagram-minimap {
+    opacity: 1;
+}
+
+.mu-diagram-minimap-content {
+    position: relative;
+
+    overflow: hidden;
+}
+
+.mu-diagram-minimap-viewport {
+    position: absolute;
+    z-index: 1;
+
+    box-sizing: border-box;
+
+    background: var(--theme-color, #409eff);
+    border: 1px solid var(--theme-color, #409eff);
+    opacity: 0.3;
+
+    pointer-events: none;
+}
