@@ -1085,6 +1085,14 @@
     "resumed": "編集モードになりました。自動保存を再開しました。"
   },
   "aiChat": {
+    "assistant": {
+      "badge": "AIでこの選択範囲を修正",
+      "placeholder": "希望する修正を入力(例:もっと簡潔に…)",
+      "confirm": "AIに送信",
+      "cancel": "キャンセル",
+      "hint": "Enterで改行、Ctrl+Enterで送信",
+      "streaming": "AIが応答中です。しばらくお待ちください…"
+    },
     "panel": {
       "title": "AI コパイロット",
       "history": "セッション履歴",

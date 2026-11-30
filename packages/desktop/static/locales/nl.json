@@ -1085,6 +1085,14 @@
     "resumed": "De bewerkingsmodus is ingeschakeld. Automatisch opslaan is hervat."
   },
   "aiChat": {
+    "assistant": {
+      "badge": "Deze selectie met AI bewerken",
+      "placeholder": "Beschrijf de gewenste wijziging, bijv. beknopter…",
+      "confirm": "Naar AI verzenden",
+      "cancel": "Annuleren",
+      "hint": "Enter = nieuwe regel, Ctrl+Enter = verzenden",
+      "streaming": "De AI reageert, even geduld…"
+    },
     "panel": {
       "title": "AI-copilot",
       "history": "Sessiegeschiedenis",

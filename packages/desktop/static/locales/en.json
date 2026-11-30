@@ -1085,6 +1085,14 @@
     "resumed": "Edit Mode is on. Auto-save has resumed."
   },
   "aiChat": {
+    "assistant": {
+      "badge": "Edit this selection with AI",
+      "placeholder": "Describe the change you want, e.g. make it more concise…",
+      "confirm": "Send to AI",
+      "cancel": "Cancel",
+      "hint": "Enter for a newline, Ctrl+Enter to send",
+      "streaming": "AI is replying, please wait…"
+    },
     "panel": {
       "title": "AI Copilot",
       "history": "Session history",

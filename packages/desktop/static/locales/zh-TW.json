@@ -1085,6 +1085,14 @@
     "resumed": "已切換至編輯模式，自動儲存已恢復。"
   },
   "aiChat": {
+    "assistant": {
+      "badge": "用 AI 修改這段文字",
+      "placeholder": "描述想要的修改,例如:更簡潔一些…",
+      "confirm": "傳送給 AI",
+      "cancel": "取消",
+      "hint": "Enter 換行,Ctrl+Enter 傳送",
+      "streaming": "AI 正在回覆,請稍候…"
+    },
     "panel": {
       "title": "AI 助手",
       "history": "會話歷史",

@@ -1085,6 +1085,14 @@
     "resumed": "Der Bearbeitungsmodus ist aktiviert. Das automatische Speichern wurde fortgesetzt."
   },
   "aiChat": {
+    "assistant": {
+      "badge": "Auswahl mit KI bearbeiten",
+      "placeholder": "Gewünschte Änderung beschreiben, z. B. kürzer fassen…",
+      "confirm": "An KI senden",
+      "cancel": "Abbrechen",
+      "hint": "Enter = Zeilenumbruch, Strg+Enter = Senden",
+      "streaming": "Die KI antwortet, bitte warten…"
+    },
     "panel": {
       "title": "KI-Copilot",
       "history": "Sitzungsverlauf",

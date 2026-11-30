@@ -1085,6 +1085,14 @@
     "resumed": "Le mode édition est activé. L’enregistrement automatique a repris."
   },
   "aiChat": {
+    "assistant": {
+      "badge": "Modifier cette sélection avec l'IA",
+      "placeholder": "Décrivez la modification souhaitée, ex. : plus concis…",
+      "confirm": "Envoyer à l'IA",
+      "cancel": "Annuler",
+      "hint": "Entrée = nouvelle ligne, Ctrl+Entrée pour envoyer",
+      "streaming": "L'IA répond, veuillez patienter…"
+    },
     "panel": {
       "title": "Copilote IA",
       "history": "Historique des sessions",

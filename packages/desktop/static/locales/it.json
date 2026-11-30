@@ -1085,6 +1085,14 @@
     "resumed": "La modalità modifica è attiva. Il salvataggio automatico è ripreso."
   },
   "aiChat": {
+    "assistant": {
+      "badge": "Modifica questa selezione con l'IA",
+      "placeholder": "Descrivi la modifica desiderata, es. più conciso…",
+      "confirm": "Invia all'IA",
+      "cancel": "Annulla",
+      "hint": "Enter per andare a capo, Ctrl+Enter per inviare",
+      "streaming": "L'IA sta rispondendo, attendi…"
+    },
     "panel": {
       "title": "Copilota IA",
       "history": "Cronologia sessioni",

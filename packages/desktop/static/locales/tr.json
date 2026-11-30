@@ -1085,6 +1085,14 @@
     "resumed": "Düzenleme Modu açık. Otomatik kaydetme devam ediyor."
   },
   "aiChat": {
+    "assistant": {
+      "badge": "Bu seçimi yapay zekâ ile düzenle",
+      "placeholder": "İstediğiniz değişikliği yazın, örn. daha kısa…",
+      "confirm": "Yapay zekâya gönder",
+      "cancel": "İptal",
+      "hint": "Enter = yeni satır, Ctrl+Enter = gönder",
+      "streaming": "Yapay zekâ yanıtlıyor, lütfen bekleyin…"
+    },
     "panel": {
       "title": "AI Yardımcısı",
       "history": "Oturum geçmişi",

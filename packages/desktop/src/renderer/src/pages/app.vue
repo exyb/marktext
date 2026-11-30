@@ -79,6 +79,7 @@
     <minimap-panel v-if="showMinimap && init" />
     <ai-chat-panel />
     <ai-floating-button />
+    <ai-selection-assistant />
   </div>
 </template>
 
@@ -94,6 +95,7 @@ import SideBar from '@/components/sideBar/index.vue'
 import MinimapPanel from '@/components/minimap/index.vue'
 import AiChatPanel from '@/components/aiChat/index.vue'
 import AiFloatingButton from '@/components/aiChat/floatingButton.vue'
+import AiSelectionAssistant from '@/components/aiChat/selectionAssistant.vue'
 import AboutDialog from '@/components/about/index.vue'
 import CommandPalette from '@/components/commandPalette/index.vue'
 import ExportSettingDialog from '@/components/exportSettings/index.vue'

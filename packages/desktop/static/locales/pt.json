@@ -1085,6 +1085,14 @@
     "resumed": "O modo de edição está ativado. O salvamento automático foi retomado."
   },
   "aiChat": {
+    "assistant": {
+      "badge": "Editar esta seleção com IA",
+      "placeholder": "Descreva a alteração desejada, ex. mais conciso…",
+      "confirm": "Enviar para a IA",
+      "cancel": "Cancelar",
+      "hint": "Enter para nova linha, Ctrl+Enter para enviar",
+      "streaming": "A IA está respondendo, aguarde…"
+    },
     "panel": {
       "title": "Copiloto IA",
       "history": "Histórico de sessões",
