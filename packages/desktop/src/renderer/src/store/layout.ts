@@ -60,18 +60,31 @@ export const useLayoutStore = defineStore('layout', () => {
       sideBarWidth.value = normalizeSideBarWidth(layout.sideBarWidth)
   }
 
+  /**
+   * Dock the outline on one specific side.
+   *
+   * `tocPosition` is the single shared configuration for the docked side: the
+   * Settings dropdown, the View menu checkbox and the restored window layout
+   * all read/write this one value, so the panel is always on a known side
+   * instead of accumulating independent flags. `'left'` is the default and
+   * matches upstream; `'right'` stays available for users who prefer it.
+   */
+  function SET_TOC_POSITION(position: 'left' | 'right'): void {
+    outlinePosition.value = position
+    preferencesStore.SET_SINGLE_PREFERENCE({ type: 'tocPosition', value: position })
+    // Reveal the panel so flipping the side is visible even when it was
+    // collapsed; the dedicated "show outline" entry still controls visibility.
+    outlineVisible.value = true
+  }
+
   function TOGGLE_LAYOUT_ENTRY(entryName: 'showSideBar' | 'showTabBar' | 'showToc' | 'showRightToc'): void {
     if (entryName === 'showToc') outlineVisible.value = !outlineVisible.value
     else if (entryName === 'showRightToc') {
-      // Fork feature: toggle a TOC panel docked on the right side. Mapped onto
-      // the upstream outline panel (position + visibility, persisted).
-      if (outlineVisible.value && outlinePosition.value === 'right') {
-        outlineVisible.value = false
-      } else {
-        outlinePosition.value = 'right'
-        preferencesStore.SET_SINGLE_PREFERENCE({ type: 'tocPosition', value: 'right' })
-        outlineVisible.value = true
-      }
+      // Fork feature, kept compatible with upstream: the menu entry reflects
+      // and flips the docked side (right ↔ left) rather than adding a second
+      // outline panel. Unchecking it returns the panel to the upstream default
+      // (left), so both sides stay reachable from the menu.
+      SET_TOC_POSITION(outlinePosition.value === 'right' ? 'left' : 'right')
     }
     else if (entryName === 'showSideBar') showSideBar.value = !showSideBar.value
     else showTabBar.value = !showTabBar.value
@@ -114,7 +127,7 @@ export const useLayoutStore = defineStore('layout', () => {
             : name === 'showToc'
               ? showToc.value
               : name === 'showRightToc'
-                ? outlineVisible.value && outlinePosition.value === 'right'
+                ? outlinePosition.value === 'right'
                 : showTabBar.value
       })
     })
@@ -126,7 +139,7 @@ export const useLayoutStore = defineStore('layout', () => {
       showToc: showToc.value,
       showTabBar: showTabBar.value,
       showSideBar: showSideBar.value,
-      showRightToc: showToc.value && outlinePosition.value === 'right'
+      showRightToc: outlinePosition.value === 'right'
     })
   }
 
