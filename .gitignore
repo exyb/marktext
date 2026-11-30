@@ -30,3 +30,5 @@ playwright-report/
 .codegraph/
 .history/
 hop_tasks/
+.workbuddy/
+_tmp_*
