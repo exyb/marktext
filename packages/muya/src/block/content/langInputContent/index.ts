@@ -2,6 +2,7 @@ import type { Muya } from '../../../muya';
 import type { IRenderCursor } from '../../../selection/types';
 import type { ICodeBlockState } from '../../../state/types';
 import type CodeBlock from '../../commonMark/codeBlock';
+import type DiagramBlock from '../../extra/diagram';
 import { CLASS_NAMES } from '../../../config';
 import { firstWordOfInfo } from '../../../utils';
 import { createDiagramState, diagramTypeOfLang } from '../../../utils/diagram/fence';
@@ -95,8 +96,12 @@ class LangInputContent extends Content {
         );
         codeBlock.replaceWith(diagramBlock);
 
-        if (caretInCode)
+        if (caretInCode) {
+            // The user just typed a diagram language under the caret — an
+            // explicit edit intent, so allow the source view.
+            (diagramBlock as DiagramBlock).requestSourceEdit();
             diagramBlock.lastContentInDescendant()?.setCursor(0, 0, true);
+        }
     }
 
     override backspaceHandler(event: Event) {

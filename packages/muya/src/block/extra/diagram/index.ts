@@ -12,6 +12,11 @@ class DiagramBlock extends Parent {
     public meta: IDiagramMeta;
     static override blockName = 'diagram';
 
+    // Set only by explicit edit intent (preview toolbar's edit button, or the
+    // fence / language flows that create a diagram under the caret). Consumed
+    // by the next focus-driven activation.
+    private _sourceEditRequested = false;
+
     static create(muya: Muya, state: IDiagramState) {
         const diagramBlock = new DiagramBlock(muya, state);
         const { lang } = state.meta;
@@ -58,6 +63,39 @@ class DiagramBlock extends Parent {
         this.meta = meta;
         this.classList = ['mu-diagram-block'];
         this.createDomNode();
+    }
+
+    /**
+     * Ask to reveal the source code when the caret next lands in the diagram
+     * code block. This is the only path to the source view: focus arriving in
+     * the hidden code through keyboard navigation, undo/redo, search or
+     * selection must keep the canvas visible.
+     */
+    public requestSourceEdit() {
+        if (!this.muya.isReadOnly)
+            this._sourceEditRequested = true;
+    }
+
+    // Both accessors must be overridden together: defining only the setter on
+    // the subclass prototype would shadow Parent's getter and make `active`
+    // read as `undefined` (the preview toolbar checks it).
+    public override get active(): boolean {
+        return super.active;
+    }
+
+    public override set active(value: boolean) {
+        if (!value) {
+            this._sourceEditRequested = false;
+            super.active = false;
+            return;
+        }
+
+        // Keep the canvas visible unless the user explicitly asked to edit.
+        if (!this._sourceEditRequested || this.muya.isReadOnly)
+            return;
+
+        this._sourceEditRequested = false;
+        super.active = true;
     }
 
     queryBlock(path: TBlockPath) {

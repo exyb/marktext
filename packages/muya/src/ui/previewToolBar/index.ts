@@ -187,6 +187,10 @@ export class PreviewToolBar extends BaseFloat {
             }
 
             case 'edit': {
+                // The diagram canvas must stay visible unless the user
+                // explicitly edits the block — request the source view here.
+                if (block?.blockName === 'diagram')
+                    (block as DiagramBlock).requestSourceEdit();
                 cursorBlock = block!.firstContentInDescendant();
                 break;
             }

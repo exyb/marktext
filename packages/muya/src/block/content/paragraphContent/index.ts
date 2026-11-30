@@ -21,6 +21,7 @@ import { parseInline } from '../../../inline/parser/lexer';
 import { isListItemState, isTaskListItemState } from '../../../state/types';
 import { ChangeSource } from '../../../types';
 import { firstWordOfInfo, isKeyboardEvent, isLengthEven, parseFenceLine } from '../../../utils';
+import type DiagramBlock from '../../extra/diagram';
 import { createDiagramState, diagramTypeOfLang } from '../../../utils/diagram/fence';
 import { matchGithubAlertMarker } from '../../../utils/githubAlerts';
 import logger from '../../../utils/logger';
@@ -320,6 +321,9 @@ class ParagraphContent extends Format {
 
                     this.parent!.replaceWith(diagramBlock);
 
+                    // Typing ```mermaid under the caret is an explicit edit
+                    // intent — allow the source view.
+                    (diagramBlock as DiagramBlock).requestSourceEdit();
                     diagramBlock.firstContentInDescendant().setCursor(0, 0, true);
                 }
                 else {

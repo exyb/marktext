@@ -1,6 +1,7 @@
 import type { VNode } from 'snabbdom';
 import type LangInputContent from '../../block/content/langInputContent';
 import type ParagraphContent from '../../block/content/paragraphContent';
+import type DiagramBlock from '../../block/extra/diagram';
 import type { Muya } from '../../index';
 import { ScrollPage } from '../../block/scrollPage';
 import { SelectionType } from '../../selection/types';
@@ -214,6 +215,10 @@ export class CodeBlockLanguageSelector extends BaseScrollFloat {
                 this.muya,
                 state,
             );
+            // A diagram just created under the caret is an explicit edit
+            // intent — let the source view show instead of the canvas.
+            if (newBlock.blockName === 'diagram')
+                (newBlock as DiagramBlock).requestSourceEdit();
             block.parent?.replaceWith(newBlock);
             const codeContent = newBlock.lastContentInDescendant();
             codeContent?.setCursor(0, 0);
