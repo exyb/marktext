@@ -1440,19 +1440,6 @@ const updateActiveHeading = (viewportY: number): void => {
 }
 
 let revealingAnchor = false
-// A pointer already leaves the caret visible: the browser scrolls a clicked
-// caret into view. The keyboard cushions below would only shove the document
-// around on click — and right after Muya appends a block the reported cursor
-// coordinate can be stale (even negative), which yanked the view by a screen.
-let pointerSelecting = false
-let pointerSelectingTimer: ReturnType<typeof setTimeout> | undefined
-const markPointerSelection = (): void => {
-  pointerSelecting = true
-  clearTimeout(pointerSelectingTimer)
-  pointerSelectingTimer = setTimeout(() => {
-    pointerSelecting = false
-  }, 250)
-}
 
 const scrollToCursor = (duration = 300) => {
   nextTick(() => {
@@ -2431,9 +2418,6 @@ onMounted(() => {
     )
   })
 
-  // Capture phase: Muya stops propagation on its own pointer handling.
-  container.addEventListener('pointerdown', markPointerSelection, true)
-
   editor.value.on('selection-change', (changes: ISelectionChangePayload) => {
     const y = (changes.selection?.context.cursorCoords?.y ?? null) as number | null
     if (y != null && !currentFile.value?.readOnly) {
@@ -2454,13 +2438,10 @@ onMounted(() => {
 
       // Used to fix #628: auto scroll cursor to visible if the cursor is too low.
       // Find reveals its active match after restoring focus to the search input.
-      // Clicks are excluded: the browser already keeps a clicked caret visible,
-      // and re-scrolling shifts the document out from under the pointer.
-      const cushionCaret = followCaret && !pointerSelecting
-      if (cushionCaret && container.clientHeight - y < 100) {
+      if (followCaret && container.clientHeight - y < 100) {
         const editableHeight = container.clientHeight - 100
         animatedScrollTo(container, container.scrollTop + (y - editableHeight), 0)
-      } else if (cushionCaret && y < 100) {
+      } else if (followCaret && y < 100) {
         // Symmetric to #628: scroll up when the cursor rises above the top edge
         // (e.g. Arrow-Up), otherwise the caret leaves the viewport (#3329).
         animatedScrollTo(container, container.scrollTop + (y - 100), 0)
@@ -2488,8 +2469,6 @@ onBeforeUnmount(() => {
   registerDocumentView(null)
   setActiveAiEditor(null)
   document.removeEventListener('selectionchange', readingSelectionChanged)
-  getScrollContainer()?.removeEventListener('pointerdown', markPointerSelection, true)
-  clearTimeout(pointerSelectingTimer)
   bus.off('file-loaded', setMarkdownToEditor)
   bus.off('invalidate-image-cache', handleInvalidateImageCache)
   bus.off('undo', handleUndo)
