@@ -123,7 +123,7 @@
     "view": {
       "view": "视图",
       "toggleSidebar": "切换侧边栏",
-      "toggleTabbar": "切换标签栏",
+      "toggleTabbar": "显示标签栏",
       "commandPalette": "命令面板",
       "sourceCodeMode": "源码模式",
       "sideBySideMode": "双栏模式",
@@ -912,7 +912,7 @@
       "outlineCollapseAll": "大纲：全部折叠",
       "outlineExpandAll": "大纲：全部展开",
       "toggleToc": "切换目录",
-      "toggleTabbar": "切换标签栏",
+      "toggleTabbar": "显示标签栏",
       "toggleDevTools": "切换开发者工具",
       "actualSize": "实际大小",
       "devToggleDeveloperTools": "切换开发者工具",
