@@ -97,6 +97,12 @@
         :visible="visible"
       />
     </div>
+    <span
+      v-if="docked"
+      class="outline-guide"
+      aria-hidden="true"
+      :style="{ top: `${guideTop}px`, height: `${guideHeight}px` }"
+    />
     <div
       v-if="docked"
       class="outline-resizer"
@@ -118,7 +124,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { useEditorStore } from '@/store/editor'
@@ -156,6 +162,14 @@ const maximumWidth = computed(() =>
 )
 const width = computed(() => Math.min(preferredWidth.value, maximumWidth.value))
 const resizing = ref(false)
+// The dashed boundary only spans the outline entries, so its geometry is read
+// back from the rendered tree instead of covering the full panel height.
+const guideTop = ref(0)
+const guideHeight = ref(0)
+let guideFrame: number | null = null
+let guideObserver: ResizeObserver | undefined
+let guideMutations: MutationObserver | undefined
+let guideScrollTarget: HTMLElement | undefined
 let dragStart: { x: number; width: number; direction: number } | undefined
 let observer: ResizeObserver | undefined
 let closeTimer: ReturnType<typeof setTimeout> | undefined
@@ -222,8 +236,61 @@ const resizeWithKeyboard = (event: KeyboardEvent): void => {
   event.preventDefault()
 }
 watch(onRight, finishResize)
+
+const measureGuide = (): void => {
+  if (guideFrame !== null) return
+  guideFrame = requestAnimationFrame(() => {
+    guideFrame = null
+    const root = outlineRef.value
+    const tree = root?.querySelector<HTMLElement>('.side-bar-toc .el-tree')
+    const nodes = tree?.querySelectorAll<HTMLElement>(':scope > .el-tree-node')
+    if (!root || !tree || !nodes?.length) {
+      guideHeight.value = 0
+      return
+    }
+    const rootRect = root.getBoundingClientRect()
+    const treeRect = tree.getBoundingClientRect()
+    // Clamp to both the tree viewport and the panel: the rule must never grow
+    // past the outline, or it would add scrollable overflow to .container and a
+    // click in the editor would scroll the whole pane to reveal the caret.
+    const top = Math.max(nodes[0].getBoundingClientRect().top, treeRect.top, rootRect.top)
+    const bottom = Math.min(
+      nodes[nodes.length - 1].getBoundingClientRect().bottom,
+      treeRect.bottom,
+      rootRect.bottom
+    )
+    if (bottom - top <= 0) {
+      guideHeight.value = 0
+      return
+    }
+    guideTop.value = top - rootRect.top
+    guideHeight.value = bottom - top
+  })
+}
+
+const watchGuide = (): void => {
+  const body = outlineRef.value?.querySelector<HTMLElement>('.outline-body')
+  if (!body) return
+  guideObserver = new ResizeObserver(measureGuide)
+  guideObserver.observe(body)
+  // Expand/collapse and heading edits change the tree without resizing the panel.
+  guideMutations = new MutationObserver(measureGuide)
+  guideMutations.observe(body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class', 'style']
+  })
+  guideScrollTarget = body
+  body.addEventListener('scroll', measureGuide, { capture: true, passive: true })
+}
+
+watch([visible, docked, width], () => nextTick(measureGuide))
+
 onMounted(() => {
   bus.on('outline:set-all-expanded', setAllExpanded)
+  watchGuide()
+  measureGuide()
   const container = outlineRef.value?.parentElement
   if (!container) return
   containerWidth.value = container.clientWidth
@@ -235,6 +302,10 @@ onMounted(() => {
 onBeforeUnmount(() => {
   bus.off('outline:set-all-expanded', setAllExpanded)
   observer?.disconnect()
+  guideObserver?.disconnect()
+  guideMutations?.disconnect()
+  guideScrollTarget?.removeEventListener('scroll', measureGuide, true)
+  if (guideFrame !== null) cancelAnimationFrame(guideFrame)
   clearTimeout(closeTimer)
 })
 </script>
@@ -249,6 +320,8 @@ onBeforeUnmount(() => {
   height: 100%;
   color: var(--sideBarColor);
   box-sizing: border-box;
+  /* Faint enough to read as a guide, still visible on every theme. */
+  --outlineGuideColor: color-mix(in srgb, var(--iconColor) 38%, transparent);
 }
 .document-outline.is-right {
   inset: 0 0 0 auto;
@@ -259,11 +332,24 @@ onBeforeUnmount(() => {
   inset: auto;
   flex: 0 0 var(--outline-width);
   width: var(--outline-width);
-  border-right: 1px solid var(--itemBgColor);
+  /* Decorative only: never let the dashed rule create scrollable overflow that
+     a focus/click in the editor could scroll into view. */
+  overflow: clip;
 }
-.document-outline.is-expanded.is-right {
+/* Docked boundary: a dashed rule that only spans the rendered entries. */
+.outline-guide {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  width: 0;
+  border-right: 1px dashed var(--outlineGuideColor);
+  pointer-events: none;
+}
+.is-right .outline-guide {
+  right: auto;
+  left: 0;
   border-right: 0;
-  border-left: 1px solid var(--itemBgColor);
+  border-left: 1px dashed var(--outlineGuideColor);
 }
 .outline-toggle-anchor {
   display: block;
