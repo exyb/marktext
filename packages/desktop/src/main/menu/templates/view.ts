@@ -31,7 +31,7 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       type: 'checkbox',
       checked: false,
       click(_item, focusedWindow) {
-        actions.toggleSourceCodeMode(focusedWindow as BrowserWindow | undefined)
+        actions.toggleSourceCodeMode(focusedWindow as BrowserWindow | undefined, _item)
       }
     },
     {
@@ -41,7 +41,7 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       type: 'checkbox',
       checked: false,
       click(_item, focusedWindow) {
-        actions.toggleSideBySideMode(focusedWindow as BrowserWindow | undefined)
+        actions.toggleSideBySideMode(focusedWindow as BrowserWindow | undefined, _item)
       }
     },
     {
@@ -51,7 +51,7 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       type: 'checkbox',
       checked: false,
       click(_item, focusedWindow) {
-        actions.toggleSideBySideSourceLeft(focusedWindow as BrowserWindow | undefined)
+        actions.toggleSideBySideSourceLeft(focusedWindow as BrowserWindow | undefined, _item)
       }
     },
     {
@@ -61,7 +61,7 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       type: 'checkbox',
       checked: false,
       click(_item, focusedWindow) {
-        actions.toggleTypewriterMode(focusedWindow as BrowserWindow | undefined)
+        actions.toggleTypewriterMode(focusedWindow as BrowserWindow | undefined, _item)
       }
     },
     {
@@ -71,7 +71,7 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       type: 'checkbox',
       checked: false,
       click(_item, focusedWindow) {
-        actions.toggleFocusMode(focusedWindow as BrowserWindow | undefined)
+        actions.toggleFocusMode(focusedWindow as BrowserWindow | undefined, _item)
       }
     },
     {
@@ -84,7 +84,7 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       type: 'checkbox',
       checked: false,
       click(_item, focusedWindow) {
-        actions.toggleSidebar(focusedWindow as BrowserWindow | undefined)
+        actions.toggleSidebar(focusedWindow as BrowserWindow | undefined, _item)
       }
     },
     {
@@ -94,7 +94,7 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       type: 'checkbox',
       checked: false,
       click(_item, focusedWindow) {
-        actions.toggleTabBar(focusedWindow as BrowserWindow | undefined)
+        actions.toggleTabBar(focusedWindow as BrowserWindow | undefined, _item)
       }
     },
     {
@@ -104,7 +104,7 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       checked: true,
       accelerator: keybindings.getAccelerator('view.toggle-toc') ?? undefined,
       click(_, focusedWindow) {
-        actions.showTableOfContents(focusedWindow as BrowserWindow | undefined)
+        actions.showTableOfContents(focusedWindow as BrowserWindow | undefined, _)
       }
     }, {
       label: t('menu.view.toggleRightToc'),
@@ -113,7 +113,7 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       type: 'checkbox',
       checked: false,
       click(item, focusedWindow) {
-        actions.toggleRightToc(focusedWindow as BrowserWindow | undefined)
+        actions.toggleRightToc(focusedWindow as BrowserWindow | undefined, item)
       }
     }, {
       label: t('menu.view.reloadImages'),

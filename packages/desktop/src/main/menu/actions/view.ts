@@ -1,4 +1,4 @@
-import { ipcMain, type BrowserWindow, type Menu } from 'electron'
+import { ipcMain, BrowserWindow, type Menu, type MenuItem } from 'electron'
 import log from 'electron-log'
 import { COMMANDS } from '../../commands'
 import type { CommandManager } from '../../commands'
@@ -9,15 +9,37 @@ type Win = BrowserWindow | null | undefined
 const typewriterModeMenuItemId = 'typewriterModeMenuItem'
 const focusModeMenuItemId = 'focusModeMenuItem'
 
-const toggleTypeMode = (win: Win, type: string): void => {
-  if (win && win.webContents) {
-    win.webContents.send('mt::toggle-view-mode-entry', type)
+// Electron flips a checkbox item *before* invoking `click`. The renderer is the
+// source of truth for view modes and writes the real value back to the menu;
+// if the IPC cannot be delivered, the flipped mark would be the only visible
+// state and would disagree with the editor. Resolve a usable window and, when
+// none exists, undo the optimistic flip.
+const resolveEditorWindow = (win: Win): BrowserWindow | undefined => {
+  if (win?.webContents) return win
+  const focused = BrowserWindow.getFocusedWindow()
+  if (focused?.webContents) return focused
+  return BrowserWindow.getAllWindows().find((w) => !w.isDestroyed() && !!w.webContents)
+}
+
+const undoCheckboxFlip = (item: MenuItem | undefined): void => {
+  if (item?.type === 'checkbox') item.checked = !item.checked
+}
+
+const toggleTypeMode = (win: Win, type: string, item?: MenuItem): void => {
+  const target = resolveEditorWindow(win)
+  if (target?.webContents) {
+    target.webContents.send('mt::toggle-view-mode-entry', type)
+  } else {
+    undoCheckboxFlip(item)
   }
 }
 
-const toggleLayout = (win: Win, type: string): void => {
-  if (win && win.webContents) {
-    win.webContents.send('mt::toggle-view-layout-entry', type)
+const toggleLayout = (win: Win, type: string, item?: MenuItem): void => {
+  const target = resolveEditorWindow(win)
+  if (target?.webContents) {
+    target.webContents.send('mt::toggle-view-layout-entry', type)
+  } else {
+    undoCheckboxFlip(item)
   }
 }
 
@@ -39,43 +61,46 @@ export const showCommandPalette = (win: Win): void => {
   }
 }
 
-export const toggleFocusMode = (win: Win): void => {
-  toggleTypeMode(win, 'focus')
+export const toggleFocusMode = (win: Win, item?: MenuItem): void => {
+  toggleTypeMode(win, 'focus', item)
 }
 
-export const toggleSourceCodeMode = (win: Win): void => {
-  toggleTypeMode(win, 'sourceCode')
+export const toggleSourceCodeMode = (win: Win, item?: MenuItem): void => {
+  toggleTypeMode(win, 'sourceCode', item)
 }
 
-export const toggleSideBySideMode = (win: Win): void => {
-  toggleTypeMode(win, 'sideBySide')
+export const toggleSideBySideMode = (win: Win, item?: MenuItem): void => {
+  toggleTypeMode(win, 'sideBySide', item)
 }
 
-export const toggleSideBySideSourceLeft = (win: Win): void => {
-  if (win && win.webContents) {
-    win.webContents.send('mt::toggle-view-mode-entry', 'sideBySideSourceLeft')
+export const toggleSideBySideSourceLeft = (win: Win, item?: MenuItem): void => {
+  const target = resolveEditorWindow(win)
+  if (target?.webContents) {
+    target.webContents.send('mt::toggle-view-mode-entry', 'sideBySideSourceLeft')
+  } else {
+    undoCheckboxFlip(item)
   }
 }
 
-export const toggleSidebar = (win: Win): void => {
-  toggleLayout(win, 'showSideBar')
+export const toggleSidebar = (win: Win, item?: MenuItem): void => {
+  toggleLayout(win, 'showSideBar', item)
 }
 
-export const toggleTabBar = (win: Win): void => {
-  toggleLayout(win, 'showTabBar')
+export const toggleTabBar = (win: Win, item?: MenuItem): void => {
+  toggleLayout(win, 'showTabBar', item)
 }
 
-export const toggleRightToc = (win: Win): void => {
+export const toggleRightToc = (win: Win, item?: MenuItem): void => {
   log.info('[main/menu/view] toggleRightToc called, winId:', win?.id)
-  toggleLayout(win, 'showRightToc')
+  toggleLayout(win, 'showRightToc', item)
 }
 
-export const showTableOfContents = (win: Win): void => {
-  toggleLayout(win, 'showToc')
+export const showTableOfContents = (win: Win, item?: MenuItem): void => {
+  toggleLayout(win, 'showToc', item)
 }
 
-export const toggleTypewriterMode = (win: Win): void => {
-  toggleTypeMode(win, 'typewriter')
+export const toggleTypewriterMode = (win: Win, item?: MenuItem): void => {
+  toggleTypeMode(win, 'typewriter', item)
 }
 
 export const reloadImageCache = (win: Win): void => {
